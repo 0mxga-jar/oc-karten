@@ -1,6 +1,6 @@
 {
  "version": 1,
- "erstellt": "2026-11-28 15:28",
+ "erstellt": "2026-11-28 17:20",
  "vollstaendig": true,
  "karten": [
   {
@@ -629,7 +629,14 @@
     "Δ"
    ],
    "bilder": [
-    "img/M022-1.svg"
+    "img/M022-1.svg",
+    "img/M022-2.svg",
+    "img/M022-3.svg",
+    "img/M022-4.svg",
+    "img/M022-5.svg",
+    "img/M022-6.svg",
+    "img/M022-7.svg",
+    "img/M022-8.svg"
    ],
    "nachfragen": [
     {
@@ -786,8 +793,8 @@
      "a": "Nur dann lässt sich die negative Ladung des Meisenheimer-Komplexes in einer Grenzstruktur auf die Sauerstoffatome der Nitrogruppe verschieben. Bei meta-Stellung kommt die Ladung nie an das C mit der Nitrogruppe, der Komplex ist kaum stabilisiert, und die Reaktion läuft praktisch nicht."
     },
     {
-     "f": "Warum ist hier ausgerechnet Fluorid die beste Abgangsgruppe?",
-     "a": "Geschwindigkeitsbestimmend ist die Addition des Nucleophils, nicht der Bruch der C–X-Bindung. Das sehr elektronegative Fluor macht das ipso-C besonders elektrophil und stabilisiert die negative Ladung im Übergangszustand durch seinen −I-Effekt. Die Abspaltung des Fluorids kommt erst im schnellen zweiten Schritt, angetrieben von der Rearomatisierung."
+     "f": "Warum reagiert hier der Fluoraromat am schnellsten, obwohl F⁻ die schlechteste Abgangsgruppe ist?",
+     "a": "Geschwindigkeitsbestimmend ist die Addition des Nucleophils, nicht der Bruch der C–X-Bindung. Das sehr elektronegative Fluor macht das ipso-C besonders elektrophil und stabilisiert die negative Ladung im Übergangszustand und im Meisenheimer-Komplex durch seinen −I-Effekt. Die Abspaltung des Fluorids folgt erst im schnellen zweiten Schritt, angetrieben von der Rearomatisierung; die Reihenfolge ist deshalb F ≫ Cl ≈ Br > I."
     }
    ],
    "quelle": "Skript S. 60, 61"
@@ -1917,7 +1924,8 @@
     "img/M068-9.svg",
     "img/M068-10.svg",
     "img/M068-11.svg",
-    "img/M068-12.svg"
+    "img/M068-12.svg",
+    "img/M068-13.svg"
    ],
    "nachfragen": [
     {
@@ -2045,7 +2053,16 @@
     "img/M072-1.svg",
     "img/M072-2.svg",
     "img/M072-3.svg",
-    "img/M072-4.svg"
+    "img/M072-4.svg",
+    "img/M072-5.svg",
+    "img/M072-6.svg",
+    "img/M072-7.svg",
+    "img/M072-8.svg",
+    "img/M072-9.svg",
+    "img/M072-10.svg",
+    "img/M072-11.svg",
+    "img/M072-12.svg",
+    "img/M072-13.svg"
    ],
    "nachfragen": [
     {
@@ -2309,8 +2326,7 @@
     "img/M081-6.svg",
     "img/M081-7.svg",
     "img/M081-8.svg",
-    "img/M081-9.svg",
-    "img/M081-10.svg"
+    "img/M081-9.svg"
    ],
    "nachfragen": [
     {
@@ -2496,7 +2512,10 @@
     "img/M088-1.svg",
     "img/M088-2.svg",
     "img/M088-3.svg",
-    "img/M088-4.svg"
+    "img/M088-4.svg",
+    "img/M088-5.svg",
+    "img/M088-6.svg",
+    "img/M088-7.svg"
    ],
    "nachfragen": [
     {
@@ -2563,7 +2582,7 @@
      "a": "Dann würde Chlorid das Diazoniumion direkt in einer SN2 angreifen, mit nur einer Inversion, und man bekäme (R)-2-Chlorpropansäure. Bei einem einfachen sekundären Alkyldiazoniumion kämen zusätzlich SN1, Eliminierung und Umlagerungen dazu."
     }
    ],
-   "quelle": "Skript S. 63, 72"
+   "quelle": "Seminar ÜZ 8/2; vgl. Skript S. 63, 72"
   },
   {
    "id": "G01",
@@ -2661,7 +2680,7 @@
    "stapel": "grundlagen",
    "typ": "konzept",
    "frage": "Zeichnen Sie das Energiediagramm einer SEAr. Welcher Schritt ist geschwindigkeitsbestimmend?",
-   "antwort": "Zwei Übergangszustände, dazwischen der Wheland-Komplex als Zwischenstufe (lokales Minimum). Der erste Schritt, der Angriff des Aromaten auf das Elektrophil, ist geschwindigkeitsbestimmend, weil dabei die Aromatizität verloren geht – hohe Barriere.\n\nDie Rearomatisierung durch Abgabe des Protons ist stark exotherm und hat eine kleine Barriere. Nach Hammond liegt dieser Übergangszustand früh und ähnelt dem Wheland-Komplex; deshalb reicht eine schwache Base wie HSO₄⁻, und es gibt keinen kinetischen Isotopeneffekt.",
+   "antwort": "Zwei Übergangszustände, dazwischen der Wheland-Komplex als Zwischenstufe (lokales Minimum). Der erste Schritt, der Angriff des Aromaten auf das Elektrophil, ist geschwindigkeitsbestimmend, weil dabei die Aromatizität verloren geht – hohe Barriere.\n\nDie Rearomatisierung durch Abgabe des Protons ist stark exotherm und hat eine kleine Barriere. Nach Hammond liegt dieser Übergangszustand früh und ähnelt dem Wheland-Komplex; deshalb reicht eine schwache Base wie HSO₄⁻, und in der Regel gibt es keinen primären kinetischen H/D-Isotopeneffekt (Ausnahmen: Sulfonierung, Iodierung).",
    "nachfragen": [],
    "quelle": "Skript S. 48–49"
   },
@@ -2674,7 +2693,7 @@
    "nachfragen": [
     {
      "f": "Wie stellen Sie p-Bromanilin aus Benzol her?",
-     "a": "Nitrieren, dann zuerst zum Anilin reduzieren (H₂, Pd/C), erst dann bromieren – NO₂ würde meta dirigieren. Weil Anilin zu reaktiv ist (Mehrfachbromierung), schützt man es als Acetanilid."
+     "a": "Benzol nitrieren, das Nitrobenzol zum Anilin reduzieren (H₂, Pd/C) – NO₂ würde meta dirigieren. Freies Anilin gäbe mit Br₂ sofort 2,4,6-Tribromanilin, deshalb schützt man es als Acetanilid, bromiert dann para und spaltet die Acetylgruppe wieder ab."
     }
    ],
    "quelle": "Skript S. 55–59"
@@ -2684,7 +2703,7 @@
    "stapel": "grundlagen",
    "typ": "konzept",
    "frage": "Warum ist die radikalische Bromierung viel selektiver als die Chlorierung?",
-   "antwort": "Entscheidend ist der H-Abstraktionsschritt. Mit Cl· ist er exotherm, nach Hammond liegt der Übergangszustand früh und ähnelt den Edukten; der Radikalcharakter am C ist kaum ausgebildet, die Stabilität des entstehenden Radikals spielt wenig Rolle – unselektiv.\n\nMit Br· ist der Schritt endotherm, der Übergangszustand ist spät und produktähnlich; das Alkylradikal ist schon weitgehend gebildet, seine Stabilität (tertiär > sekundär > primär) senkt die Barriere deutlich – sehr selektiv. Das Bell-Evans-Polanyi-Prinzip sagt dasselbe: in einer Reaktionsreihe sinkt die Aktivierungsenergie mit der Reaktionsenthalpie.",
+   "antwort": "Entscheidend ist der H-Abstraktionsschritt. Mit Cl· ist er exotherm, nach Hammond liegt der Übergangszustand früh und ähnelt den Edukten; der Radikalcharakter am C ist kaum ausgebildet, die Stabilität des entstehenden Radikals spielt wenig Rolle – unselektiv.\n\nMit Br· ist der Schritt endotherm, der Übergangszustand ist spät und produktähnlich; das Alkylradikal ist schon weitgehend gebildet, seine Stabilität (tertiär > sekundär > primär) senkt die Barriere deutlich – sehr selektiv. Das Bell-Evans-Polanyi-Prinzip sagt dasselbe: in einer Reihe verwandter Reaktionen gilt, je exothermer, desto kleiner die Aktivierungsenergie.",
    "nachfragen": [],
    "quelle": "Skript S. 38–40"
   },
@@ -2716,7 +2735,7 @@
    "stapel": "grundlagen",
    "typ": "konzept",
    "frage": "Was macht eine gute Abgangsgruppe aus? Warum ist OH⁻ schlecht, und wie aktiviert man einen Alkohol?",
-   "antwort": "Eine gute Abgangsgruppe ist eine schwache Base, also die konjugierte Base einer starken Säure; sie trägt die negative Ladung gut. Grobe Reihe: N₂ ≫ TfO⁻ > TsO⁻ ≈ I⁻ > Br⁻ > Cl⁻ ≈ H₂O ≫ F⁻, HO⁻.\n\nHO⁻ ist eine starke Base (pKs von Wasser ≈ 15,7) und geht nicht. Man macht daraus eine Abgangsgruppe durch Protonierung (dann geht H₂O), durch Umwandlung in ein Sulfonat (TsCl, MsCl), mit Phosphorreagenzien (PBr₃, Appel, Mitsunobu – Triebkraft P=O) oder mit SOCl₂.",
+   "antwort": "Eine gute Abgangsgruppe ist eine schwache Base, also die konjugierte Base einer starken Säure; sie trägt die negative Ladung gut. Grobe Reihe: N₂ ≫ TfO⁻ > TsO⁻ ≈ I⁻ > Br⁻ > Cl⁻ > H₂O ≫ F⁻, HO⁻.\n\nHO⁻ ist eine starke Base (pKs von Wasser ≈ 15,7) und geht nicht. Man macht daraus eine Abgangsgruppe durch Protonierung (dann geht H₂O), durch Umwandlung in ein Sulfonat (TsCl, MsCl), mit Phosphorreagenzien (PBr₃, Appel, Mitsunobu – Triebkraft P=O) oder mit SOCl₂.",
    "nachfragen": [],
    "quelle": "Skript S. 69, 81–83"
   },

@@ -72,7 +72,7 @@ button.leise, .dateiwahl { border-color: var(--hellgrau); color: var(--schwarz);
 .bedingungen { list-style: none; padding: 0; margin: 6px 0 12px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .bedingungen li { border: 1px solid var(--hellgrau); border-radius: 4px; padding: 2px 8px; font-size: 0.95rem; }
 .bilder { border-top: 1px solid var(--hellgrau); border-bottom: 1px solid var(--hellgrau); padding: 8px 0; margin: 0 -8px; cursor: zoom-in; }
-.bilder img { display: block; margin: 4px auto; max-width: 100%; height: auto; }
+.bilder img { display: block; margin: 2px auto; max-width: 100%; height: auto; }
 .bilder .bildhinweis { text-align: right; font-size: 0.8rem; color: var(--grau); margin: 0; }
 .antworttext { font-size: 1.05rem; padding-top: 12px; border-top: 1px solid var(--hellgrau); }
 .antworttext p { margin: 0 0 10px; }

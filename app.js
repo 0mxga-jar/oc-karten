@@ -357,23 +357,29 @@
   }
 
   /* ---------- Vollbild ---------- */
-  var vbFaktor = 1;
+  var vbFaktor = 1; // Zoom relativ zur Startgröße
   function oeffneVollbild() {
     var quelle = $("k-bilder").querySelectorAll("img");
     if (!quelle.length) return;
     var inhalt = $("vb-inhalt"); inhalt.innerHTML = "";
-    var maxW = 0;
+    var verfuegbar = Math.max(200, window.innerWidth - 24);
     Array.prototype.forEach.call(quelle, function (q) {
       var img = document.createElement("img"); img.src = q.src; img.alt = q.alt;
-      img.dataset.w = q.naturalWidth || REF_PX; maxW = Math.max(maxW, +img.dataset.w);
+      var w = q.naturalWidth || REF_PX;
+      // Start: jede Zeile so groß wie möglich, aber ganz sichtbar (höchstens doppelte pt-Größe)
+      img.dataset.w = Math.min(verfuegbar, w * BILD_SKALA * 1.5);
       inhalt.appendChild(img);
     });
-    var verfuegbar = Math.max(200, window.innerWidth - 24);
-    // mindestens pt-genau (4/3), sonst auf Bildschirmbreite; ±-Knöpfe und Pinch-Zoom für mehr
-    vbFaktor = Math.max(BILD_SKALA * 1.1, Math.min(3, verfuegbar / maxW));
+    vbFaktor = 1;
     setzeVb();
     $("vollbild").hidden = false;
     try { history.pushState({ oc: "vollbild" }, ""); } catch (e) {}
+  }
+  function setzeVb() {
+    Array.prototype.forEach.call($("vb-inhalt").querySelectorAll("img"), function (img) {
+      img.style.width = Math.round(+img.dataset.w * vbFaktor) + "px";
+    });
+    $("vb-stufe").textContent = Math.round(vbFaktor * 100) + " %";
   }
   function schliesseVollbild() {
     if (history.state && history.state.oc === "vollbild") history.back(); // popstate schließt
@@ -382,12 +388,6 @@
   function zurUebersicht() {
     if (history.state && history.state.oc === "lernen") history.back(); // popstate zeigt Startseite
     else zeigeStart();
-  }
-  function setzeVb() {
-    Array.prototype.forEach.call($("vb-inhalt").querySelectorAll("img"), function (img) {
-      img.style.width = Math.round(+img.dataset.w * vbFaktor) + "px";
-    });
-    $("vb-stufe").textContent = Math.round(vbFaktor * 100) + " %";
   }
 
   /* ---------- Ereignisse ---------- */
@@ -421,8 +421,8 @@
     });
     $("k-bilder").addEventListener("click", oeffneVollbild);
     $("vb-zu").addEventListener("click", schliesseVollbild);
-    $("vb-groesser").addEventListener("click", function () { vbFaktor = Math.min(4, vbFaktor * 1.25); setzeVb(); });
-    $("vb-kleiner").addEventListener("click", function () { vbFaktor = Math.max(0.4, vbFaktor / 1.25); setzeVb(); });
+    $("vb-groesser").addEventListener("click", function () { vbFaktor = Math.min(3, vbFaktor * 1.25); setzeVb(); });
+    $("vb-kleiner").addEventListener("click", function () { vbFaktor = Math.max(0.5, vbFaktor / 1.25); setzeVb(); });
   }
 
   function init() {

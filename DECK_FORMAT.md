@@ -1,6 +1,6 @@
 # Kartenformat (deck.json)
 
-Die App lädt `deck/deck.json` und die darin genannten Bilder (Pfade relativ zu `deck/`). Eine importierte `deck.zip` enthält dieselbe Struktur (`deck/deck.json`, `deck/img/…`; `deck.json` darf auch im ZIP-Wurzelverzeichnis liegen, Bildpfade sind dann relativ dazu).
+„Karten aktualisieren“ lädt zuerst `deck.zip` (eine Datei, ohne Cache) und entpackt sie; gelingt das nicht, lädt die App `deck/deck.json` und die darin genannten Bilder einzeln (Pfade relativ zu `deck/`). Eine importierte `deck.zip` enthält dieselbe Struktur (`deck/deck.json`, `deck/img/…`; `deck.json` darf auch im ZIP-Wurzelverzeichnis liegen, Bildpfade sind dann relativ dazu).
 
 Erzeugt wird das Deck im privaten Repo mit `python3 tools/build_deck.py <pfad/zu/oc-karten>` aus `data/mechanismen.json`, `data/konzepte.json` und den Mechanismus-SVGs (`out/mech/svg/`). Spätere Sessions ändern die Daten dort und bauen neu.
 
@@ -37,6 +37,6 @@ Erzeugt wird das Deck im privaten Repo mit `python3 tools/build_deck.py <pfad/zu
 | `nachfragen` | nein | Höchstens 3 Objekte `{f, a}` |
 | `quelle` | nein | Fußzeile, z. B. „Skript S. 87“ |
 
-**Zusammenführen:** Beim Aktualisieren/Import werden Karten über die `id` zusammengeführt. Gleiche ID → Inhalt wird ersetzt. Neue ID → wird ergänzt. IDs in `entfernen` werden gelöscht. Mit `"vollstaendig": true` gilt nur das neue Deck (alte Karten, die fehlen, verschwinden). Der Lernfortschritt liegt getrennt im Browser (`localStorage`, Schlüssel `oc.fortschritt`, nach ID) und bleibt bei gleicher ID erhalten.
+**Zusammenführen:** Beim Aktualisieren/Import werden Karten über die `id` zusammengeführt. Gleiche ID → Inhalt wird ersetzt. Neue ID → wird ergänzt. IDs in `entfernen` werden gelöscht. Mit `"vollstaendig": true` gilt nur das neue Deck (alte Karten, die fehlen, verschwinden; nicht mehr benutzte Bilder werden aus dem Speicher gelöscht). Der Lernfortschritt liegt getrennt im Browser (`localStorage`, Schlüssel `oc.fortschritt`, nach ID) und bleibt bei gleicher ID erhalten.
 
 **Bilder:** Eine Mechanismus-Zeile = ein Bild (`<ID>-<n>.svg`), Zeilen höchstens ca. 12 cm breit, damit sie auf dem Handy lesbar sind. In der App werden sie in natürlicher Größe gezeigt (bei Bedarf auf Kartenbreite verkleinert); Tippen öffnet die Vollbildansicht mit Zoom.
