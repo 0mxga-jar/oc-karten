@@ -1,5 +1,5 @@
 /* Service Worker: App-Hülle offline. Karten liegen in IndexedDB (nicht im SW-Cache). */
-var VERSION = "oc-karten-v1";
+var VERSION = "oc-karten-v2";
 var HUELLE = ["./", "index.html", "style.css", "logic.js", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", function (e) {

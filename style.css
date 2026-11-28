@@ -16,7 +16,7 @@ html, body {
   font-size: 18px; line-height: 1.45;
   -webkit-text-size-adjust: 100%;
 }
-main { max-width: 680px; margin: 0 auto; padding: 16px 18px 48px; padding-top: max(16px, env(safe-area-inset-top)); }
+main { max-width: 680px; margin: 0 auto; padding: 16px 14px 48px; padding-top: max(16px, env(safe-area-inset-top)); }
 [hidden] { display: none !important; }
 h1 { font-size: 1.6rem; font-weight: 600; margin: 8px 0 2px; letter-spacing: 0.01em; }
 h2 { font-size: 0.95rem; font-weight: 600; margin: 0 0 8px; text-transform: none; color: var(--grau); }
@@ -39,8 +39,8 @@ button.leise, .dateiwahl { border-color: var(--hellgrau); color: var(--schwarz);
 .dateiwahl input { display: none; }
 
 /* Stapel-Liste */
-.stapel { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--hellgrau); min-height: 52px; }
-.stapel label { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+.stapel { display: flex; align-items: center; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--hellgrau); }
+.stapel label { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; padding: 12px 0; min-height: 52px; }
 .stapel input, .schalter input { width: 22px; height: 22px; accent-color: #111; }
 .schalter { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 44px; cursor: pointer; }
 
@@ -54,6 +54,9 @@ button.leise, .dateiwahl { border-color: var(--hellgrau); color: var(--schwarz);
 /* Lernansicht */
 .leiste { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .leiste button { margin: 0; }
+.leiste .rechts { display: flex; align-items: center; gap: 12px; }
+#btn-vorige { min-height: 44px; padding: 8px 12px; }
+#btn-vorige:disabled { opacity: 0.35; }
 #zaehler { font-variant-numeric: tabular-nums; font-size: 1rem; }
 .frage { font-size: 1.3rem; line-height: 1.4; margin: 18px 0 24px; }
 .tippflaeche {
@@ -68,13 +71,18 @@ button.leise, .dateiwahl { border-color: var(--hellgrau); color: var(--schwarz);
 #k-mech-zeigen { margin: 6px 0 18px; }
 .bedingungen { list-style: none; padding: 0; margin: 6px 0 12px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .bedingungen li { border: 1px solid var(--hellgrau); border-radius: 4px; padding: 2px 8px; font-size: 0.95rem; }
-.bilder { border-top: 1px solid var(--hellgrau); border-bottom: 1px solid var(--hellgrau); padding: 8px 0; cursor: zoom-in; }
-.bilder img { display: block; margin: 10px auto; max-width: 100%; height: auto; }
+.bilder { border-top: 1px solid var(--hellgrau); border-bottom: 1px solid var(--hellgrau); padding: 8px 0; margin: 0 -8px; cursor: zoom-in; }
+.bilder img { display: block; margin: 4px auto; max-width: 100%; height: auto; }
 .bilder .bildhinweis { text-align: right; font-size: 0.8rem; color: var(--grau); margin: 0; }
 .antworttext { font-size: 1.05rem; padding-top: 12px; border-top: 1px solid var(--hellgrau); }
 .antworttext p { margin: 0 0 10px; }
 details { margin: 8px 0 18px; border-top: 1px solid var(--hellgrau); padding-top: 10px; }
-summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--schwarz); }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--schwarz); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; color: var(--grau); width: 1.2em; flex: none; }
+details[open] > summary::before { content: "▾"; }
+/* Bewertung des Mechanismus bleibt am unteren Rand sichtbar, auch bei langen Bildfolgen */
+#b-mech { position: sticky; bottom: 0; background: var(--weiss); margin: 10px -14px 22px; padding: 10px 14px; padding-bottom: max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hellgrau); z-index: 2; }
 .nachfrage { margin: 10px 0 14px; }
 .nachfrage .f { font-weight: 600; margin: 0 0 4px; }
 .nachfrage .a { margin: 0; }
