@@ -18,36 +18,52 @@
   <section id="start" class="ansicht">
     <header class="kopf">
       <h1>OC I · Karten</h1>
-      <p class="grau" id="deckinfo">Lade Karten …</p>
+      <p class="grau" id="deckinfo">…</p>
     </header>
+
+    <div id="leer" class="block" hidden>
+      <p>Die App enthält noch keine Karten. Tippe auf „Deck importieren“ und wähle eine oder mehrere Deck-Dateien (ZIP) aus.</p>
+    </div>
 
     <div id="fortsetzen" class="block" hidden>
       <button class="gross primaer" id="btn-fortsetzen">Fortsetzen</button>
     </div>
 
-    <div class="block">
-      <h2>Stapel</h2>
-      <div id="stapelliste"></div>
-    </div>
-
-    <div class="block">
-      <h2>Modus</h2>
-      <div class="segment" role="radiogroup">
-        <button data-modus="alle" class="seg" role="radio">Alle</button>
-        <button data-modus="fehler" class="seg" role="radio">Nur Fehler <span id="fehlerzahl" class="grau"></span></button>
+    <div id="auswahl" hidden>
+      <div class="block" id="bereich" hidden>
+        <div class="segment" role="radiogroup" aria-label="Bereich">
+          <button data-bereich="mechanismen" class="seg seg-bereich" role="radio">Mechanismen</button>
+          <button data-bereich="grundlagen" class="seg seg-bereich" role="radio">Grundlagen</button>
+        </div>
       </div>
-      <label class="schalter"><input type="checkbox" id="mischen"> <span>Mischen</span></label>
-    </div>
 
-    <div class="block">
-      <button class="gross primaer" id="btn-start">Start</button>
+      <div class="block">
+        <h2 id="decks-titel">Mechanismen</h2>
+        <div id="deckliste"></div>
+      </div>
+
+      <div class="block">
+        <h2>Modus</h2>
+        <div class="segment" role="radiogroup" aria-label="Modus">
+          <button data-modus="alle" class="seg seg-modus" role="radio">Alle</button>
+          <button data-modus="fehler" class="seg seg-modus" role="radio">Nur Fehler <span id="fehlerzahl" class="grau"></span></button>
+        </div>
+        <label class="schalter"><input type="checkbox" id="mischen"> <span>Mischen</span></label>
+      </div>
+
+      <div class="block">
+        <button class="gross primaer" id="btn-start">Start</button>
+      </div>
     </div>
 
     <div class="block klein">
-      <button class="leise" id="btn-aktualisieren">Karten aktualisieren</button>
-      <label class="leise dateiwahl">Kartendatei importieren<input type="file" id="datei" accept=".zip,application/zip"></label>
-      <button class="leise" id="btn-reset">Zurücksetzen</button>
+      <label class="leise dateiwahl">Deck importieren<input type="file" id="datei" accept=".zip,application/zip" multiple></label>
+      <button class="leise" id="btn-reset" hidden>Zurücksetzen</button>
       <p id="meldung" class="grau" role="status"></p>
+      <details id="verwaltung" hidden>
+        <summary>Decks verwalten</summary>
+        <div id="verwaltungsliste"></div>
+      </details>
     </div>
   </section>
 

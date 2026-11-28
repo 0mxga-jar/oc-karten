@@ -1,15 +1,17 @@
 # OC I · Karten
 
-Kleine Lern-App (PWA) für die mündliche Prüfung OC I. Statisches HTML/CSS/JS ohne Build-Schritt, läuft offline.
+Kleine Lern-App (PWA) zum Üben von Reaktionsmechanismen. Statisches HTML/CSS/JS ohne Build-Schritt, läuft nach dem ersten Öffnen offline.
 
-**Installation auf Android:** Seite in Chrome öffnen → Menü (⋮) → „Zum Startbildschirm hinzufügen“ bzw. „App installieren“.
+**Die App enthält keine Karten.** Decks werden als ZIP-Datei über „Deck importieren“ vom Gerät eingelesen; die App lädt nichts nach. Format: [DECK_FORMAT.md](DECK_FORMAT.md).
 
-- `index.html`, `style.css`, `app.js` (Oberfläche), `logic.js` (Logik), `sw.js` (Offline), `manifest.webmanifest`
-- `deck/deck.json` + `deck/img/` – Kartendeck; `deck.zip` – dasselbe als Importdatei
-- Kartenformat: [DECK_FORMAT.md](DECK_FORMAT.md)
+**Installation auf Android:** Seite in Chrome öffnen → Menü (⋮) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
 
-Fortschritt liegt im Browser (localStorage), importierte Karten in IndexedDB.
+**Bedienung**
+- Deck importieren → Decks ankreuzen → Start.
+- Karte: Frage → Tippen → Name → „Name richtig/falsch“ → „Mechanismus“ (Bedingungen und Bilder; Tippen auf ein Bild öffnet das Vollbild mit −/+) → „Mechanismus richtig/falsch“ → nächste Karte.
+- „‹ Vorige“ geht eine Karte zurück und nimmt deren Bewertung zurück.
+- „Nur Fehler“ wiederholt die Karten, deren letzte Bewertung „falsch“ war.
+- Mechanismen und Grundlagen sind getrennte Bereiche und werden nie gemischt.
+- „Decks verwalten“ → „Entfernen“ löscht ein Deck vom Gerät.
 
-Bedienung: Frage → Tippen → Name → „Name richtig/falsch“ → „Mechanismus“ (Bedingungen + Bilder; Tippen auf ein Bild = Vollbild mit −/+) → „Mechanismus richtig/falsch“ → nächste Karte. „‹ Vorige“ geht eine Karte zurück und nimmt deren Bewertung zurück. Die Zurück-Taste schließt zuerst das Vollbild, dann die Lernansicht.
-
-Tests: `tools/app_tests/test_logic.js` und `tools/app_tests/test_ui.py` im Repo `oc-pruefung`.
+**Dateien:** `index.html`, `style.css`, `app.js` (Oberfläche), `logic.js` (Logik), `sw.js` (Offline), `manifest.webmanifest`, `icons/`.

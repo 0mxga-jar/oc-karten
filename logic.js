@@ -5,31 +5,28 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var STAPEL = [
-    { id: "pruefungsauswahl", label: "Prüfungsauswahl", standard: true },
-    { id: "wahrscheinlich", label: "Weitere wahrscheinliche", standard: true },
-    { id: "grundlagen", label: "Grundlagen", standard: true },
-    { id: "unwahrscheinlich", label: "Unwahrscheinliche", standard: false }
+  /* Zwei getrennte Bereiche: Mechanismen und Grundlagen werden nie in einer Sitzung gemischt. */
+  var BEREICHE = [
+    { id: "mechanismen", label: "Mechanismen" },
+    { id: "grundlagen", label: "Grundlagen" }
   ];
 
-  function stapelIndex(s) {
-    for (var i = 0; i < STAPEL.length; i++) if (STAPEL[i].id === s) return i;
-    return STAPEL.length;
+  function vergleicheId(a, b) {
+    return String(a).localeCompare(String(b), "de", { numeric: true });
   }
 
-  function sortKarten(karten) {
-    return karten.slice().sort(function (a, b) {
-      var d = stapelIndex(a.stapel) - stapelIndex(b.stapel);
-      if (d) return d;
-      return String(a.id).localeCompare(String(b.id), "de", { numeric: true });
-    });
+  function slug(s) {
+    return String(s || "deck").replace(/\.zip$/i, "").toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "deck";
   }
 
-  /* Prüft ein Deck grob auf Gültigkeit. Gibt eine Liste von Fehlermeldungen zurück. */
+  /* Prüft die Rohdaten einer deck.json grob auf Gültigkeit. Gibt eine Liste von Fehlermeldungen zurück. */
   function pruefeDeck(deck) {
     var f = [];
     if (!deck || typeof deck !== "object") return ["Deck ist kein Objekt"];
     if (!Array.isArray(deck.karten)) return ["Feld 'karten' fehlt"];
+    if (!deck.karten.length) f.push("Deck enthält keine Karten");
     var ids = {};
     deck.karten.forEach(function (k, i) {
       if (!k.id) f.push("Karte " + i + " ohne id");
@@ -42,31 +39,79 @@
     return f;
   }
 
-  /* Führt ein neues Deck über die ID mit dem alten zusammen.
-     - Karten mit gleicher ID: Inhalt wird ersetzt.
-     - Neue IDs: werden ergänzt.
-     - Alte IDs, die im neuen Deck fehlen: bleiben erhalten, außer sie stehen in neu.entfernen
-       oder neu.vollstaendig === true (dann gilt nur das neue Deck).
-     Der Fortschritt liegt getrennt (nach ID) und wird hier nicht angefasst. */
-  function mergeDecks(alt, neu) {
-    var map = {};
-    var vorher = {};
-    var entfernen = {};
-    if (alt && Array.isArray(alt.karten)) alt.karten.forEach(function (k) { vorher[k.id] = 1; });
-    (neu.entfernen || []).forEach(function (id) { entfernen[id] = 1; });
-    if (alt && Array.isArray(alt.karten) && !neu.vollstaendig) {
-      alt.karten.forEach(function (k) { if (!entfernen[k.id]) map[k.id] = k; });
-    }
-    var ersetzt = 0, neuAnz = 0;
-    neu.karten.forEach(function (k) {
-      if (vorher[k.id]) ersetzt++; else neuAnz++;
-      map[k.id] = k;
-    });
-    var karten = sortKarten(Object.keys(map).map(function (id) { return map[id]; }));
+  /* Macht aus den Rohdaten einer deck.json ein Deck-Objekt der App.
+     Kopf: roh.deck = {id, name, bereich, reihenfolge, standard}. Fehlt er, wird er aus dem Dateinamen abgeleitet. */
+  function normalisiereDeck(roh, dateiname) {
+    var kopf = roh.deck || {};
+    var nurKonzepte = roh.karten.every(function (k) { return k.typ === "konzept"; });
+    var bereich = kopf.bereich === "grundlagen" || kopf.bereich === "mechanismen" ? kopf.bereich
+      : (nurKonzepte ? "grundlagen" : "mechanismen");
+    var name = kopf.name || String(dateiname || "Deck").replace(/\.zip$/i, "").replace(/_/g, " ");
     return {
-      deck: { version: neu.version || 1, erstellt: neu.erstellt || "", karten: karten },
-      info: { ersetzt: ersetzt, neu: neuAnz, gesamt: karten.length }
+      id: String(kopf.id || slug(dateiname || name)),
+      name: name,
+      bereich: bereich,
+      reihenfolge: typeof kopf.reihenfolge === "number" ? kopf.reihenfolge : 99,
+      standard: kopf.standard !== false,
+      erstellt: roh.erstellt || "",
+      karten: roh.karten.slice().sort(function (a, b) { return vergleicheId(a.id, b.id); })
     };
+  }
+
+  function sortDecks(decks) {
+    return Object.keys(decks).map(function (id) { return decks[id]; }).sort(function (a, b) {
+      var ba = a.bereich === "grundlagen" ? 1 : 0, bb = b.bereich === "grundlagen" ? 1 : 0;
+      return (ba - bb) || (a.reihenfolge - b.reihenfolge) || String(a.name).localeCompare(String(b.name), "de");
+    });
+  }
+
+  /* Übernimmt ein importiertes Deck.
+     - Gibt es schon ein Deck mit derselben Deck-ID, wird es vollständig ersetzt (Karten über die ID:
+       gleiche ID = ersetzt, neue ID = neu, fehlende ID = entfällt).
+     - Eine Karten-ID gibt es nur in einem Deck: steht sie schon in einem anderen Deck, wandert sie ins neue.
+     Der Fortschritt liegt getrennt (nach Karten-ID) und wird hier nicht angefasst. */
+  function uebernehmeDeck(decks, neu) {
+    var out = {}, geaendert = [];
+    var neuIds = {};
+    neu.karten.forEach(function (k) { neuIds[k.id] = 1; });
+    var altIds = {};
+    if (decks[neu.id]) decks[neu.id].karten.forEach(function (k) { altIds[k.id] = 1; });
+    var verschoben = 0;
+    Object.keys(decks).forEach(function (id) {
+      if (id === neu.id) return;
+      var d = decks[id];
+      var rest = d.karten.filter(function (k) { return !neuIds[k.id]; });
+      if (rest.length !== d.karten.length) {
+        verschoben += d.karten.length - rest.length;
+        d = Object.assign({}, d, { karten: rest });
+        geaendert.push(id);
+      }
+      out[id] = d;
+    });
+    out[neu.id] = neu;
+    var ersetzt = 0, neuAnz = 0, entfallen = 0;
+    neu.karten.forEach(function (k) { if (altIds[k.id]) ersetzt++; else neuAnz++; });
+    Object.keys(altIds).forEach(function (id) { if (!neuIds[id]) entfallen++; });
+    return {
+      decks: out, geaendert: geaendert,
+      info: { ersetzt: ersetzt, neu: neuAnz, entfallen: entfallen, verschoben: verschoben, gesamt: neu.karten.length, warNeu: !decks[neu.id] }
+    };
+  }
+
+  function entferneDeck(decks, id) {
+    var out = {};
+    Object.keys(decks).forEach(function (k) { if (k !== id) out[k] = decks[k]; });
+    return out;
+  }
+
+  /* Karten der gewählten Decks eines Bereichs, in Deck-Reihenfolge und darin nach ID. */
+  function kartenDerAuswahl(decks, einst) {
+    var out = [], gesehen = {};
+    sortDecks(decks).forEach(function (d) {
+      if (d.bereich !== einst.bereich || !einst.decks[d.id]) return;
+      d.karten.forEach(function (k) { if (!gesehen[k.id]) { gesehen[k.id] = 1; out.push(k); } });
+    });
+    return out;
   }
 
   /* Bewertung speichern. feld: "name" | "mech" | "konzept"; ok: true/false */
@@ -97,23 +142,19 @@
   }
 
   /* Baut die Warteschlange einer Sitzung.
-     einst: {stapel: {id: bool}, modus: "alle"|"fehler", mischen: bool} */
-  function baueSitzung(deck, fortschritt, einst, zufall) {
-    var karten = sortKarten(deck.karten).filter(function (k) {
-      return einst.stapel[k.stapel];
-    });
+     einst: {bereich: "mechanismen"|"grundlagen", decks: {deckId: bool}, modus: "alle"|"fehler", mischen: bool} */
+  function baueSitzung(decks, fortschritt, einst, zufall) {
+    var karten = kartenDerAuswahl(decks, einst);
     if (einst.modus === "fehler") {
       karten = karten.filter(function (k) { return istFehler(fortschritt, k.id); });
     }
     var ids = karten.map(function (k) { return k.id; });
     if (einst.mischen) ids = mische(ids, zufall);
-    return { ids: ids, pos: 0, modus: einst.modus };
+    return { ids: ids, pos: 0, modus: einst.modus, bereich: einst.bereich };
   }
 
-  function zaehleFehler(deck, fortschritt, einst) {
-    return deck.karten.filter(function (k) {
-      return (!einst || einst.stapel[k.stapel]) && istFehler(fortschritt, k.id);
-    }).length;
+  function zaehleFehler(decks, fortschritt, einst) {
+    return kartenDerAuswahl(decks, einst).filter(function (k) { return istFehler(fortschritt, k.id); }).length;
   }
 
   /* --- Minimaler ZIP-Leser (gespeicherte und deflate-Einträge) ---
@@ -185,8 +226,9 @@
   }
 
   return {
-    STAPEL: STAPEL, sortKarten: sortKarten, pruefeDeck: pruefeDeck, mergeDecks: mergeDecks,
+    BEREICHE: BEREICHE, pruefeDeck: pruefeDeck, normalisiereDeck: normalisiereDeck, sortDecks: sortDecks,
+    uebernehmeDeck: uebernehmeDeck, entferneDeck: entferneDeck, kartenDerAuswahl: kartenDerAuswahl,
     bewerte: bewerte, istFehler: istFehler, mische: mische, baueSitzung: baueSitzung,
-    zaehleFehler: zaehleFehler, leseZip: leseZip, deckAusZip: deckAusZip, bildTyp: bildTyp
+    zaehleFehler: zaehleFehler, leseZip: leseZip, deckAusZip: deckAusZip, bildTyp: bildTyp, slug: slug
   };
 });

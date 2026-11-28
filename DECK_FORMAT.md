@@ -1,42 +1,86 @@
-# Kartenformat (deck.json)
+# Deck-Format
 
-„Karten aktualisieren“ lädt zuerst `deck.zip` (eine Datei, ohne Cache) und entpackt sie; gelingt das nicht, lädt die App `deck/deck.json` und die darin genannten Bilder einzeln (Pfade relativ zu `deck/`). Eine importierte `deck.zip` enthält dieselbe Struktur (`deck/deck.json`, `deck/img/…`; `deck.json` darf auch im ZIP-Wurzelverzeichnis liegen, Bildpfade sind dann relativ dazu).
+Die App enthält keine Karten und lädt nichts aus dem Netz nach. Jedes Deck ist eine ZIP-Datei, die über „Deck importieren“ vom Gerät eingelesen wird. Karten und Bilder liegen danach im Gerätespeicher (IndexedDB), die App läuft offline.
 
-Erzeugt wird das Deck im privaten Repo mit `python3 tools/build_deck.py <pfad/zu/oc-karten>` aus `data/mechanismen.json`, `data/konzepte.json` und den Mechanismus-SVGs (`out/mech/svg/`). Spätere Sessions ändern die Daten dort und bauen neu.
+## Aufbau einer Deck-ZIP
+
+```
+Mechanismen_Pruefungsauswahl.zip
+├── deck.json
+└── img/
+    ├── M003-1.svg
+    └── …
+```
+
+`deck.json` darf auch in einem Unterordner liegen; Bildpfade gelten relativ zu `deck.json`. Unterstützt werden gespeicherte und Deflate-komprimierte ZIP-Einträge.
+
+## deck.json
 
 ```json
 {
-  "version": 1,
-  "erstellt": "2026-11-28 18:00",
-  "vollstaendig": true,
-  "entfernen": ["M045"],
+  "version": 2,
+  "deck": {
+    "id": "mech-pruefungsauswahl",
+    "name": "Prüfungsauswahl",
+    "bereich": "mechanismen",
+    "reihenfolge": 1,
+    "standard": true
+  },
+  "erstellt": "2026-11-28 20:00",
   "karten": [
-    { "id": "M030", "stapel": "pruefungsauswahl", "typ": "mechanismus",
-      "frage": "Wie stellen Sie aus Anilin Phenol her?",
-      "name": "Diazotierung und Phenolverkochung",
-      "bedingungen": ["H₂O", "H₂SO₄ (verd.)", "Δ"],
-      "bilder": ["img/M029-1.svg", "img/M030-1.svg"],
-      "nachfragen": [{ "f": "Warum ist das Phenylkation so instabil?", "a": "…" }],
-      "quelle": "Skript S. 62, 63" },
-    { "id": "G01", "stapel": "grundlagen", "typ": "konzept",
-      "frage": "…", "antwort": "Absatz 1\n\nAbsatz 2", "nachfragen": [], "quelle": "Skript S. 34" }
+    {
+      "id": "M030",
+      "typ": "mechanismus",
+      "frage": "Wie stellen Sie aus Anilin über ein Diazoniumsalz Phenol her?",
+      "name": "Phenolverkochung",
+      "bedingungen": ["1. NaNO₂, H₂SO₄ (aq), 0–5 °C", "2. H₂O, Δ"],
+      "bilder": ["img/M030-1.svg", "img/M030-2.svg"],
+      "nachfragen": [{"f": "Warum ist das Phenylkation so instabil?", "a": "…"}]
+    },
+    {
+      "id": "G01",
+      "typ": "konzept",
+      "frage": "…",
+      "antwort": "Absatz 1\n\nAbsatz 2",
+      "nachfragen": []
+    }
   ]
 }
 ```
 
-| Feld | Pflicht | Bedeutung |
+### Kopf `deck`
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | feste Kennung des Decks. **Gleiche `id` = dasselbe Deck:** ein erneuter Import ersetzt es. |
+| `name` | Anzeigename in der App |
+| `bereich` | `"mechanismen"` oder `"grundlagen"`. Die beiden Bereiche werden in der App getrennt geübt und nie gemischt. |
+| `reihenfolge` | Position in der Deck-Liste (Zahl) |
+| `standard` | `false` = Deck ist nach dem Import zunächst abgewählt |
+
+Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereich ist „grundlagen“, wenn alle Karten vom Typ `konzept` sind, sonst „mechanismen“.
+
+### Karten
+
+| Feld | Typ | Bedeutung |
 |---|---|---|
-| `id` | ja | Feste ID (`M001`… Mechanismen in Skriptreihenfolge, `G01`… Konzepte). Fortschritt hängt an der ID. |
-| `stapel` | ja | `pruefungsauswahl`, `wahrscheinlich`, `grundlagen`, `unwahrscheinlich` |
-| `typ` | ja | `mechanismus` (Frage → Name → Mechanismus) oder `konzept` (Frage → Antwort) |
-| `frage` | ja | So formuliert, wie der Prüfer fragt; muss eindeutig auf einen Mechanismus führen |
-| `name` | bei `mechanismus` | Wird nach dem ersten Tippen gezeigt |
-| `bedingungen` | nein | Liste kurzer Texte (Reagenzien, Temperatur, …) |
-| `bilder` | nein | Liste von Bildpfaden (SVG oder PNG, relativ zu `deck/`), werden untereinander gezeigt |
-| `antwort` | bei `konzept` | Text; Leerzeile (`\n\n`) trennt Absätze |
-| `nachfragen` | nein | Höchstens 3 Objekte `{f, a}` |
-| `quelle` | nein | Fußzeile, z. B. „Skript S. 87“ |
+| `id` | Text | feste Kennung (M001 …, G01 …). Der Lernfortschritt hängt an dieser ID. |
+| `typ` | `mechanismus` / `konzept` | Ablauf der Karte |
+| `frage` | Text | Vorderseite |
+| `name` | Text | nur `mechanismus`: Name der Reaktion (erste Antwortstufe) |
+| `bedingungen` | Liste | nur `mechanismus`: Reaktionsbedingungen |
+| `bilder` | Liste | nur `mechanismus`: Zeilen des Mechanismus als SVG, in Reihenfolge |
+| `antwort` | Text | nur `konzept`: Antwort; Absätze durch Leerzeile getrennt |
+| `nachfragen` | Liste `{f, a}` | optional, höchstens 3 |
 
-**Zusammenführen:** Beim Aktualisieren/Import werden Karten über die `id` zusammengeführt. Gleiche ID → Inhalt wird ersetzt. Neue ID → wird ergänzt. IDs in `entfernen` werden gelöscht. Mit `"vollstaendig": true` gilt nur das neue Deck (alte Karten, die fehlen, verschwinden; nicht mehr benutzte Bilder werden aus dem Speicher gelöscht). Der Lernfortschritt liegt getrennt im Browser (`localStorage`, Schlüssel `oc.fortschritt`, nach ID) und bleibt bei gleicher ID erhalten.
+## Import, Aktualisieren, Entfernen
 
-**Bilder:** Eine Mechanismus-Zeile = ein Bild (`<ID>-<n>.svg`), Zeilen höchstens ca. 12 cm breit, damit sie auf dem Handy lesbar sind. In der App werden sie in natürlicher Größe gezeigt (bei Bedarf auf Kartenbreite verkleinert); Tippen öffnet die Vollbildansicht mit Zoom.
+- **Import:** Eine oder mehrere ZIP-Dateien auswählen. Jedes Deck erscheint in seinem Bereich.
+- **Aktualisieren:** Eine neuere ZIP mit derselben Deck-`id` importieren. Das Deck wird ersetzt: Karten mit gleicher ID bekommen den neuen Inhalt, neue IDs kommen dazu, fehlende IDs entfallen. Der Lernfortschritt bleibt erhalten, weil er getrennt nach Karten-ID gespeichert ist (`localStorage`, Schlüssel `oc.fortschritt`).
+- **Eine Karten-ID gibt es nur in einem Deck.** Steht eine importierte Karte schon in einem anderen Deck, wandert sie in das neu importierte.
+- **Entfernen:** „Decks verwalten“ → „Entfernen“ löscht das Deck und seine Bilder vom Gerät. Der Fortschritt bleibt gespeichert und gilt wieder, wenn das Deck erneut importiert wird.
+- **Zurücksetzen** löscht nur den Lernfortschritt, nicht die Decks.
+
+## Decks erzeugen
+
+Die Decks werden im privaten Repo `oc-pruefung` mit `tools/build_deck.py` aus `data/mechanismen.json`, `data/konzepte.json` und den Zeichnungen erzeugt und liegen dort unter `decks/`. In diesem Repo liegen keine Karten.
