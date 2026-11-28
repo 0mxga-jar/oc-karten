@@ -1,0 +1,1362 @@
+{
+ "version": 1,
+ "erstellt": "2026-11-28 09:35",
+ "vollstaendig": true,
+ "karten": [
+  {
+   "id": "M001",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie bildet sich aus einem Aldehyd und einem Alkohol ein Halbacetal – zum Beispiel beim Ringschluss eines Zuckers?",
+   "name": "Halbacetalbildung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 26"
+  },
+  {
+   "id": "M002",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reduzieren Sie ein Keton mit NaBH₄ zum sekundären Alkohol, und wo startet der Elektronenpfeil?",
+   "name": "Hydridübertragung: NaBH₄ + Keton",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 27"
+  },
+  {
+   "id": "M003",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie starten Sie eine radikalische Kettenreaktion? Zeigen Sie die Radikalbildung aus DBPO, AIBN und durch Photolyse.",
+   "name": "Radikalstarter (DBPO, AIBN, Photolyse)",
+   "bedingungen": [],
+   "bilder": [
+    "img/M003-1.svg",
+    "img/M003-2.svg",
+    "img/M003-3.svg",
+    "img/M003-4.svg",
+    "img/M003-5.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 30, 31"
+  },
+  {
+   "id": "M004",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie entsteht bei der Elektrolyse eines Carboxylats ein Alkan?",
+   "name": "Kolbe-Elektrolyse",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 31"
+  },
+  {
+   "id": "M005",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Warum können alte Flaschen mit THF oder Diethylether explodieren?",
+   "name": "Autoxidation von Ethern",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 31, 32"
+  },
+  {
+   "id": "M006",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie wird Phenol großtechnisch hergestellt?",
+   "name": "Hock'sche Phenolsynthese",
+   "bedingungen": [],
+   "bilder": [
+    "img/M006-1.svg",
+    "img/M006-2.svg",
+    "img/M006-3.svg",
+    "img/M006-4.svg",
+    "img/M006-5.svg",
+    "img/M006-6.svg",
+    "img/M006-7.svg",
+    "img/M006-8.svg",
+    "img/M006-9.svg",
+    "img/M006-10.svg",
+    "img/M006-11.svg",
+    "img/M006-12.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 32"
+  },
+  {
+   "id": "M007",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie funktionalisieren Sie ein unreaktives Alkan wie Butan regioselektiv am höher substituierten C-Atom?",
+   "name": "Radikalische Halogenierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M007-1.svg",
+    "img/M007-2.svg",
+    "img/M007-3.svg",
+    "img/M007-4.svg",
+    "img/M007-5.svg",
+    "img/M007-6.svg",
+    "img/M007-7.svg",
+    "img/M007-8.svg",
+    "img/M007-9.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 37, 38, 39, 40"
+  },
+  {
+   "id": "M008",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie bromieren Sie ein Alken spezifisch in der allylischen Position, ohne dass das Reagenz an die Doppelbindung addiert?",
+   "name": "Wohl-Ziegler-Bromierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M008-1.svg",
+    "img/M008-2.svg",
+    "img/M008-3.svg",
+    "img/M008-4.svg",
+    "img/M008-5.svg",
+    "img/M008-6.svg",
+    "img/M008-7.svg",
+    "img/M008-8.svg",
+    "img/M008-9.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 41"
+  },
+  {
+   "id": "M009",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie ersetzen Sie ein Halogenatom in einem Alkylhalogenid radikalisch durch ein Wasserstoffatom?",
+   "name": "Dehalogenierung mit Bu₃SnH",
+   "bedingungen": [],
+   "bilder": [
+    "img/M009-1.svg",
+    "img/M009-2.svg",
+    "img/M009-3.svg",
+    "img/M009-4.svg",
+    "img/M009-5.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 42"
+  },
+  {
+   "id": "M010",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie desoxygenieren Sie einen Alkohol unter milden radikalischen Bedingungen zu einem Alkan?",
+   "name": "Barton-McCombie-Dehydroxylierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M010-1.svg",
+    "img/M010-2.svg",
+    "img/M010-3.svg",
+    "img/M010-4.svg",
+    "img/M010-5.svg",
+    "img/M010-6.svg",
+    "img/M010-7.svg",
+    "img/M010-8.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 43"
+  },
+  {
+   "id": "M011",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie decarboxylieren Sie eine Carbonsäure radikalisch über einen Thiohydroxamsäureester zum Alkan?",
+   "name": "Barton-Decarboxylierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 43"
+  },
+  {
+   "id": "M012",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie wandeln Sie eine Carbonsäure unter Verlust eines C-Atoms in ein Alkylhalogenid um?",
+   "name": "Hunsdiecker-Reaktion",
+   "bedingungen": [],
+   "bilder": [
+    "img/M012-1.svg",
+    "img/M012-2.svg",
+    "img/M012-3.svg",
+    "img/M012-4.svg",
+    "img/M012-5.svg",
+    "img/M012-6.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 44"
+  },
+  {
+   "id": "M013",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reduzieren Sie einen Ester mit Natrium in Ethanol zum Alkohol?",
+   "name": "Bouveault-Blanc-Reduktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 44"
+  },
+  {
+   "id": "M014",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie kuppeln Sie zwei Ketone reduktiv mit Magnesium zu einem 1,2-Diol?",
+   "name": "Pinakolkupplung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 44"
+  },
+  {
+   "id": "M015",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie kuppeln Sie zwei Ketone reduktiv direkt zu einem Alken?",
+   "name": "McMurry-Kupplung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 45"
+  },
+  {
+   "id": "M016",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie entsteht aus zwei Estern mit Natrium ein α-Hydroxyketon?",
+   "name": "Acyloin-Kondensation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 45"
+  },
+  {
+   "id": "M017",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie bromieren Sie Benzol? Erklären Sie daran den allgemeinen Mechanismus der SEAr.",
+   "name": "Aromatische Bromierung (allgemeiner SEAr-Mechanismus)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 48, 49, 51"
+  },
+  {
+   "id": "M018",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie nitrieren Sie Benzol?",
+   "name": "Nitrierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M018-1.svg",
+    "img/M018-2.svg",
+    "img/M018-3.svg",
+    "img/M018-4.svg",
+    "img/M018-5.svg",
+    "img/M018-6.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 50"
+  },
+  {
+   "id": "M019",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Benzol Benzolsulfonsäure her, und was ist an dieser SEAr besonders?",
+   "name": "Sulfonierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 50, 51"
+  },
+  {
+   "id": "M020",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie knüpfen Sie einen Alkylrest an Benzol – und was entsteht dabei mit 1-Chlorpropan?",
+   "name": "Friedel-Crafts-Alkylierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M020-1.svg",
+    "img/M020-2.svg",
+    "img/M020-3.svg",
+    "img/M020-4.svg",
+    "img/M020-5.svg",
+    "img/M020-6.svg",
+    "img/M020-7.svg",
+    "img/M020-8.svg",
+    "img/M020-9.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 51, 52"
+  },
+  {
+   "id": "M021",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie führen Sie eine Acylgruppe an Benzol ein, ohne dass Mehrfachsubstitution auftritt?",
+   "name": "Friedel-Crafts-Acylierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 52, 53"
+  },
+  {
+   "id": "M022",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie reduzieren Sie ein Keton oder einen Aldehyd unter stark sauren Bedingungen vollständig zum Alkan?",
+   "name": "Clemmensen-Reduktion",
+   "bedingungen": [],
+   "bilder": [
+    "img/M022-1.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 53"
+  },
+  {
+   "id": "M023",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reduzieren Sie ein Arylketon unter stark basischen Bedingungen zum Alkylbenzol?",
+   "name": "Wolff-Kishner-Reduktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 53"
+  },
+  {
+   "id": "M024",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie führen Sie eine Formylgruppe (CHO) an einen elektronenreichen Aromaten ein?",
+   "name": "Vilsmeier-Haack-Formylierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 53, 54"
+  },
+  {
+   "id": "M025",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie bromieren Sie Phenol, und warum entsteht bevorzugt das para-Produkt?",
+   "name": "Bromierung von Phenol (o/p-Dirigierung)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 55"
+  },
+  {
+   "id": "M026",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Phenol Salicylsäure her?",
+   "name": "Kolbe-Schmitt-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 56"
+  },
+  {
+   "id": "M027",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie ersetzen Sie in 4-Chlornitrobenzol das Chlor durch ein Nucleophil?",
+   "name": "Nucleophile aromatische Substitution (SNAr)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 60, 61"
+  },
+  {
+   "id": "M028",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus Nitrobenzol Anilin?",
+   "name": "Reduktion von Nitroaromaten",
+   "bedingungen": [],
+   "bilder": [
+    "img/M028-1.svg",
+    "img/M028-2.svg",
+    "img/M028-3.svg",
+    "img/M028-4.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 62"
+  },
+  {
+   "id": "M029",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie wird Anilin diazotiert? Zeigen Sie auch, wie das eigentliche Elektrophil entsteht.",
+   "name": "Diazotierung",
+   "bedingungen": [],
+   "bilder": [
+    "img/M029-1.svg",
+    "img/M029-2.svg",
+    "img/M029-3.svg",
+    "img/M029-4.svg",
+    "img/M029-5.svg",
+    "img/M029-6.svg",
+    "img/M029-7.svg",
+    "img/M029-8.svg",
+    "img/M029-9.svg",
+    "img/M029-10.svg",
+    "img/M029-11.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 63"
+  },
+  {
+   "id": "M030",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Anilin über ein Diazoniumsalz Phenol her?",
+   "name": "Phenolverkochung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 62, 63"
+  },
+  {
+   "id": "M031",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Anilin Fluorbenzol her?",
+   "name": "Balz-Schiemann-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 63"
+  },
+  {
+   "id": "M032",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie ersetzen Sie in einem Aryldiazoniumsalz die Diazoniumgruppe durch Cl, Br oder CN?",
+   "name": "Sandmeyer-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 64"
+  },
+  {
+   "id": "M033",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie entsteht aus einem Aryldiazoniumsalz und einem Naphtholat ein Azofarbstoff?",
+   "name": "Azokupplung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 64"
+  },
+  {
+   "id": "M034",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reagiert ein tertiäres Alkylbromid in einem protischen Lösungsmittel, und welche Stereochemie erwarten Sie?",
+   "name": "SN1-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 70, 71, 73, 75, 77"
+  },
+  {
+   "id": "M035",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie läuft die Substitution an einem primären bzw. chiralen sekundären Alkylbromid mit einem starken Nucleophil ab?",
+   "name": "SN2-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 70, 72, 77, 78, 79"
+  },
+  {
+   "id": "M036",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reagiert ein Alkohol mit konzentrierter HBr, und wovon hängt der Mechanismus ab?",
+   "name": "Halodehydroxylierung mit HX",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 81"
+  },
+  {
+   "id": "M037",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie überführen Sie einen Alkohol mit PBr₃ in ein Alkylbromid?",
+   "name": "Halodehydroxylierung mit PBr₃",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 81"
+  },
+  {
+   "id": "M038",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus einem chiralen Alkohol mit Thionylchlorid ein Alkylchlorid – mit Retention bzw. mit Inversion?",
+   "name": "Umsetzung mit SOCl₂ (SNi)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 82"
+  },
+  {
+   "id": "M039",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus Butan-1-ol unter milden Bedingungen 1-Brombutan?",
+   "name": "Appel-Reaktion",
+   "bedingungen": [],
+   "bilder": [
+    "img/M039-1.svg",
+    "img/M039-2.svg",
+    "img/M039-3.svg",
+    "img/M039-4.svg",
+    "img/M039-5.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 82"
+  },
+  {
+   "id": "M040",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie tauschen Sie in einem Alkylhalogenid ein Chlorid oder Bromid gezielt gegen ein Iodid aus?",
+   "name": "Finkelstein-Reaktion",
+   "bedingungen": [],
+   "bilder": [
+    "img/M040-1.svg",
+    "img/M040-2.svg",
+    "img/M040-3.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 83"
+  },
+  {
+   "id": "M041",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus der OH-Gruppe eines Alkohols eine sehr gute Abgangsgruppe, ohne das Stereozentrum anzutasten?",
+   "name": "Sulfonatbildung (Tosylat, Mesylat)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 83"
+  },
+  {
+   "id": "M042",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie reduzieren Sie ein Alkylbromid mit LiAlH₄ zum Alkan?",
+   "name": "Hydrodehalogenierung mit LiAlH₄",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 84"
+  },
+  {
+   "id": "M043",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus einem Alkohol und einem Alkylhalogenid einen Ether her?",
+   "name": "Williamson-Ethersynthese",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 84"
+  },
+  {
+   "id": "M044",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie unter sehr milden Bedingungen den Methylester einer Carbonsäure her?",
+   "name": "Methylester mit Diazomethan",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 84, 85"
+  },
+  {
+   "id": "M045",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie überführen Sie einen chiralen Alkohol unter vollständiger Inversion des Stereozentrums in einen Ester?",
+   "name": "Mitsunobu-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 85"
+  },
+  {
+   "id": "M046",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie synthetisieren Sie aus einem Alkylhalogenid selektiv ein primäres Amin, ohne dass sekundäre oder tertiäre Amine entstehen?",
+   "name": "Gabriel-Synthese",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 86"
+  },
+  {
+   "id": "M047",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus einem Alkylbromid über ein Azid ein primäres Amin?",
+   "name": "Azidsynthese und Staudinger-Reduktion",
+   "bedingungen": [],
+   "bilder": [
+    "img/M047-1.svg",
+    "img/M047-2.svg",
+    "img/M047-3.svg",
+    "img/M047-4.svg",
+    "img/M047-5.svg",
+    "img/M047-6.svg",
+    "img/M047-7.svg",
+    "img/M047-8.svg",
+    "img/M047-9.svg",
+    "img/M047-10.svg",
+    "img/M047-11.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 86, 87"
+  },
+  {
+   "id": "M048",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie verlängern Sie eine Kohlenstoffkette um genau ein C-Atom zu einem Derivat, das sich leicht zur Carbonsäure hydrolysieren lässt?",
+   "name": "Kolbe-Nitrilsynthese",
+   "bedingungen": [],
+   "bilder": [
+    "img/M048-1.svg",
+    "img/M048-2.svg",
+    "img/M048-3.svg",
+    "img/M048-4.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 87"
+  },
+  {
+   "id": "M049",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie alkylieren Sie Malonsäurediethylester am zentralen C-Atom?",
+   "name": "Alkylierung C–H-acider Verbindungen",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 87"
+  },
+  {
+   "id": "M050",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Triphenylphosphin ein Phosphoniumsalz her?",
+   "name": "Phosphoniumsalz-Bildung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 88"
+  },
+  {
+   "id": "M051",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus einem Alkylhalogenid und Trimethylphosphit einen Phosphonsäureester?",
+   "name": "Michaelis-Arbuzov-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 88"
+  },
+  {
+   "id": "M052",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus einem Alkylbromid über Thioharnstoff ein Thiol?",
+   "name": "Thiole über Thioharnstoff",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 88"
+  },
+  {
+   "id": "M053",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Was passiert, wenn ein Nucleophil ein Allylhalogenid am anderen Ende der Doppelbindung angreift?",
+   "name": "SN2'-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 89"
+  },
+  {
+   "id": "M054",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie dehydratisieren Sie einen tertiären Alkohol mit Säure zum Alken, und welches Alken entsteht bevorzugt?",
+   "name": "E1-Eliminierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 92, 95, 96"
+  },
+  {
+   "id": "M055",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie eliminieren Sie HBr aus 2-Brombutan mit Natriumethanolat, und welche Geometrie braucht der Übergangszustand?",
+   "name": "E2-Eliminierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 93, 97, 98, 99"
+  },
+  {
+   "id": "M056",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie wird aus einem Aldol-Additionsprodukt eine α,β-ungesättigte Carbonylverbindung?",
+   "name": "E1cb-Eliminierung (Aldolkondensation)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 93, 94"
+  },
+  {
+   "id": "M057",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie entfernen Sie eine Fmoc-Schutzgruppe mit Piperidin, und warum ist das irreversibel?",
+   "name": "Fmoc-Abspaltung (E1cb)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 94"
+  },
+  {
+   "id": "M058",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus einem 1,2-Dibromalkan ein Alkin her?",
+   "name": "Alkinsynthese (doppelte E2)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 99, 100"
+  },
+  {
+   "id": "M059",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie eliminieren Sie Wasser aus einem Alkohol über eine thermische syn-Eliminierung, ohne starke Säuren?",
+   "name": "Tschugajew-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 100"
+  },
+  {
+   "id": "M060",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie erzeugen Sie aus einem Alkylselenid unter milden Bedingungen eine Doppelbindung?",
+   "name": "Selenoxid-Eliminierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 100"
+  },
+  {
+   "id": "M061",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie dehydratisieren Sie einen Alkohol unter neutralen, milden Bedingungen in einem Topf syn zum Alken?",
+   "name": "Burgess-Eliminierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 100"
+  },
+  {
+   "id": "M062",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus Propen mit Wasser und Säure einen Alkohol – und welchen?",
+   "name": "Säurekatalysierte Hydratisierung (Markovnikov)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 105"
+  },
+  {
+   "id": "M063",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie addieren Sie HBr an Propen, und an welches C geht das Brom?",
+   "name": "Addition von HBr an Alkene",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 106"
+  },
+  {
+   "id": "M064",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie hydratisieren Sie ein Alken streng nach Markovnikov, ohne die Gefahr von Carbeniumion-Umlagerungen?",
+   "name": "Solvomercurierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 107, 108, 113"
+  },
+  {
+   "id": "M065",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie addieren Sie Brom stereospezifisch als anti-Addition an eine Doppelbindung, zum Beispiel an Cyclohexen?",
+   "name": "Bromierung von Alkenen (anti-Addition)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 108, 110, 111, 112"
+  },
+  {
+   "id": "M066",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Was entsteht, wenn Sie ein Alken mit Brom in Methanol umsetzen?",
+   "name": "Haloveretherung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 109, 114"
+  },
+  {
+   "id": "M067",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie machen Sie aus einem Alken ein Halohydrin, bei dem der Sauerstoff am höher substituierten C landet – und daraus ein Epoxid?",
+   "name": "Halohydrinbildung und Epoxidschluss",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 109, 113"
+  },
+  {
+   "id": "M068",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie öffnen Sie ein Epoxid basisch bzw. sauer, und wo greift das Nucleophil jeweils an?",
+   "name": "Epoxidöffnung (sauer/basisch)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 110"
+  },
+  {
+   "id": "M069",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie schließen Sie aus einer ungesättigten Carbonsäure mit Iod einen Lactonring?",
+   "name": "Halogenlactonisierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 113"
+  },
+  {
+   "id": "M070",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie stellen Sie aus Propen Propan-1-ol her?",
+   "name": "Hydroborierung/Oxidation",
+   "bedingungen": [],
+   "bilder": [
+    "img/M070-1.svg",
+    "img/M070-2.svg",
+    "img/M070-3.svg",
+    "img/M070-4.svg",
+    "img/M070-5.svg",
+    "img/M070-6.svg",
+    "img/M070-7.svg",
+    "img/M070-8.svg",
+    "img/M070-9.svg",
+    "img/M070-10.svg",
+    "img/M070-11.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 114, 115, 116"
+  },
+  {
+   "id": "M071",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie hydrieren Sie ein Alken zum Alkan, und mit welcher Stereochemie?",
+   "name": "Heterogene Hydrierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 117"
+  },
+  {
+   "id": "M072",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie führen Sie zwei Hydroxygruppen auf derselben Seite einer Doppelbindung ein, zum Beispiel an Cyclohexen?",
+   "name": "Dihydroxylierung mit OsO₄",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 117, 118"
+  },
+  {
+   "id": "M073",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie epoxidieren Sie ein Alken, ohne die E/Z-Stereochemie der Doppelbindung zu verändern?",
+   "name": "Prilezajew-Epoxidierung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 118"
+  },
+  {
+   "id": "M074",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie epoxidieren Sie ein elektronenarmes Alken wie ein Enon?",
+   "name": "Nucleophile Epoxidierung mit H₂O₂",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 118"
+  },
+  {
+   "id": "M075",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie Toluol zu Benzoesäure?",
+   "name": "Oxidation mit KMnO₄",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 121"
+  },
+  {
+   "id": "M076",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie gezielt eine allylische CH-Gruppe zum Allylalkohol bzw. ein Keton zum 1,2-Diketon?",
+   "name": "Riley-Oxidation (SeO₂)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 121, 122"
+  },
+  {
+   "id": "M077",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie spalten Sie eine C=C-Doppelbindung oxidativ in zwei Carbonylverbindungen?",
+   "name": "Ozonolyse",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 122, 123"
+  },
+  {
+   "id": "M078",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie überführen Sie einen primären Alkohol in eine Carbonsäure?",
+   "name": "Jones-Oxidation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 124, 125"
+  },
+  {
+   "id": "M079",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen primären Alkohol mit einem Chrom(VI)-Reagenz, ohne bis zur Säure weiterzuoxidieren?",
+   "name": "Oxidation mit PCC/PDC",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 125, 126"
+  },
+  {
+   "id": "M080",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen empfindlichen Aldehyd sehr mild zur Carbonsäure?",
+   "name": "Pinnick-Oxidation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 125, 126"
+  },
+  {
+   "id": "M081",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie würden Sie einen primären Alkohol in einen Aldehyd überführen?",
+   "name": "Swern-Oxidation",
+   "bedingungen": [],
+   "bilder": [
+    "img/M081-1.svg",
+    "img/M081-2.svg",
+    "img/M081-3.svg",
+    "img/M081-4.svg",
+    "img/M081-5.svg",
+    "img/M081-6.svg",
+    "img/M081-7.svg",
+    "img/M081-8.svg",
+    "img/M081-9.svg"
+   ],
+   "nachfragen": [],
+   "quelle": "Skript S. 126, 127"
+  },
+  {
+   "id": "M082",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen primären Alkohol katalytisch mit einem Nitroxylradikal und Bleiche?",
+   "name": "TEMPO-Oxidation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 127, 128"
+  },
+  {
+   "id": "M083",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen Alkohol mit katalytischen Mengen eines Rutheniumreagenzes?",
+   "name": "Ley-Oxidation (TPAP/NMO)",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 128"
+  },
+  {
+   "id": "M084",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen Alkohol pH-neutral mit einer hypervalenten Iodverbindung?",
+   "name": "Dess-Martin-Oxidation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 129"
+  },
+  {
+   "id": "M085",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie oxidieren Sie einen Alkohol mit Kupfer und Luftsauerstoff?",
+   "name": "Stahl-Oxidation",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 130"
+  },
+  {
+   "id": "M086",
+   "stapel": "unwahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie spalten Sie ein 1,2-Diol in zwei Carbonylverbindungen?",
+   "name": "Glycolspaltung",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 131"
+  },
+  {
+   "id": "M087",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie bauen Sie aus Cyclopentadien und Maleinsäureanhydrid einen Sechsring auf, und welches Stereoisomer entsteht?",
+   "name": "Diels-Alder-Reaktion",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 132, 133, 134, 135"
+  },
+  {
+   "id": "M088",
+   "stapel": "pruefungsauswahl",
+   "typ": "mechanismus",
+   "frage": "Wie entfernen Sie ein Halogen aus einem einfachen, robusten Molekül mit Zink und Säure?",
+   "name": "Reduktive Dehalogenierung mit Zn/HCl",
+   "bedingungen": [],
+   "bilder": [
+    "img/M088-1.svg",
+    "img/M088-2.svg",
+    "img/M088-3.svg",
+    "img/M088-4.svg"
+   ],
+   "nachfragen": [],
+   "quelle": ""
+  },
+  {
+   "id": "M089",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Wie addieren Sie Chloroform radikalisch an eine Doppelbindung, und welche Nebenprodukte können entstehen?",
+   "name": "Radikalische Addition von CHCl₃ an Alkene",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 103"
+  },
+  {
+   "id": "M090",
+   "stapel": "wahrscheinlich",
+   "typ": "mechanismus",
+   "frage": "Sie setzen (S)-Alanin mit NaNO₂ und konz. HCl um und erhalten (S)-2-Chlorpropansäure. Wie erklären Sie die Retention?",
+   "name": "Diazotierung von (S)-Alanin: Retention durch Nachbargruppe",
+   "bedingungen": [],
+   "bilder": [],
+   "nachfragen": [],
+   "quelle": "Skript S. 63, 72"
+  },
+  {
+   "id": "G01",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum ist das Phenylkation so instabil – und was ist beim Benzylkation anders?",
+   "antwort": "Beim Phenylkation sitzt die positive Ladung in einem leeren sp²-Orbital, das in der Ringebene liegt. Dieses Orbital steht orthogonal zum π-System, deshalb gibt es keine Mesomerie und keine Grenzstruktur, die die Ladung verteilt. Das π-Sextett bleibt intakt; es ist ein σ-Kation und weiterhin aromatisch.\n\nHyperkonjugation fällt praktisch weg, weil die C–H-Bindungen in der Ebene liegen und nach außen zeigen. Das leere Orbital hat 33 % s-Anteil, der s-Charakter ist verschwendet. Und der starre Ring verhindert die Umhybridisierung: Ein Vinylkation kann linear werden und ein leeres p-Orbital bekommen, das Phenylkation nicht.\n\nBeim Benzylkation sitzt die Ladung in einem leeren p-Orbital am CH₂, parallel zum π-System. Sie wird über ortho und para delokalisiert, das Kation ist gut stabilisiert.",
+   "nachfragen": [
+    {
+     "f": "Zeichnen Sie die Grenzstrukturen des Phenylkations.",
+     "a": "Das ist die Falle: Es gibt keine Grenzstrukturen, die die Ladung in den Ring verteilen, weil das leere sp²-Orbital orthogonal zum π-System steht. Man kann nur die Kekulé-Strukturen des intakten Benzolrings zeichnen; die Ladung bleibt immer am selben C."
+    },
+    {
+     "f": "Warum entsteht es dann überhaupt?",
+     "a": "Weil N₂ eine extrem gute Abgangsgruppe ist: sehr stabil, gasförmig, es entweicht, die Reaktion wird irreversibel und entropisch begünstigt. Trotzdem braucht man Wärme, deshalb heißt es Verkochung."
+    }
+   ],
+   "quelle": "Skript S. 34, 62–63"
+  },
+  {
+   "id": "G02",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum sind Aryldiazoniumsalze bei 0–5 °C haltbar, Alkyldiazoniumsalze aber nicht?",
+   "antwort": "Beim Aryldiazoniumion ist die N≡N-Gruppe mit dem aromatischen Ring konjugiert, das stabilisiert. Vor allem müsste beim Zerfall das Phenylkation entstehen, das extrem energiereich ist; die Barriere ist hoch, bei 0–5 °C ist der Zerfall langsam.\n\nBeim Alkyldiazoniumion fehlt die Konjugation, und die Abspaltung von N₂ liefert ein viel leichter zugängliches Alkylkation, oder Wasser substituiert direkt per SN2. Deshalb verliert es sofort N₂. Isolierte Aryldiazoniumsalze sind trotzdem gefährlich; man setzt sie meist direkt in Lösung um, als Tetrafluoroborat sind sie handhabbar.",
+   "nachfragen": [
+    {
+     "f": "Warum Diazotierung in der Kälte?",
+     "a": "Damit das Diazoniumsalz nicht vorzeitig N₂ verliert und zum Phenol verkocht, und weil die salpetrige Säure bei Wärme zerfällt."
+    }
+   ],
+   "quelle": "Skript S. 63"
+  },
+  {
+   "id": "G03",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum gibt es keine SN2- und keine normale SN1-Reaktion am Aromaten?",
+   "antwort": "SN2 braucht den Rückseitenangriff ins σ*(C–X). Die Rückseite des Ring-C liegt im Ring selbst, dort kommt kein Nucleophil hin, und eine Inversion am planaren Ring-C ist geometrisch unmöglich. Dazu stößt die π-Elektronenwolke das Nucleophil ab.\n\nSN1 scheitert, weil das Arylkation nicht stabilisiert ist. Nur mit N₂ als Abgangsgruppe wird es zugänglich. Am Aromaten substituiert man nucleophil daher über SNAr (Addition-Eliminierung, Meisenheimer-Komplex) mit Elektronenzieher in ortho/para oder über Diazoniumsalze.",
+   "nachfragen": [],
+   "quelle": "Skript S. 60–62"
+  },
+  {
+   "id": "G04",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was bedeutet ein höherer s-Anteil eines Hybridorbitals für Bindungslänge, Acidität und Basizität?",
+   "antwort": "s-Orbitale liegen näher am Kern als p-Orbitale. Mehr s-Anteil heißt: Elektronen näher am Kern, das Orbital ist effektiv elektronegativer.\n\nBindungen werden kürzer und stärker (C–C 154, C=C 134, C≡C 120 pm). C–H-Bindungen werden acider, weil das Carbanion-Paar im s-reichen Orbital besser stabilisiert ist: Ethin pKs ≈ 25, Ethen ≈ 44, Ethan ≈ 50. Ein freies Elektronenpaar wird weniger basisch: Amin (sp³) > Pyridin (sp²) > Nitril (sp).",
+   "nachfragen": [],
+   "quelle": "Skript S. 5–6, 33"
+  },
+  {
+   "id": "G05",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was passiert orbitalmäßig bei einer polaren Reaktion? Erklären Sie es an SN2 und an einer Carbonylgruppe.",
+   "antwort": "Elektronen fließen aus dem HOMO des Nucleophils (Elektronenpaar-Donor) ins LUMO des Elektrophils (Elektronenpaar-Akzeptor). Deshalb startet der Elektronenpfeil am Nucleophil.\n\nBei SN2 ist das LUMO das σ*(C–X); sein großer Lappen liegt auf der Rückseite, gegenüber der Abgangsgruppe. Das Nucleophil greift von hinten an, der Übergangszustand ist trigonal-bipyramidal, es kommt zur Walden-Inversion. Bei der Carbonylgruppe ist das LUMO das π*(C=O) mit dem größten Koeffizienten am C; das Nucleophil kommt im Bürgi-Dunitz-Winkel von etwa 107°.",
+   "nachfragen": [],
+   "quelle": "Skript S. 22–23, 72"
+  },
+  {
+   "id": "G06",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Ordnen Sie Carbeniumionen nach Stabilität und begründen Sie.",
+   "antwort": "Tertiär > sekundär > primär > Methyl. Gründe: Hyperkonjugation – benachbarte C–H- und C–C-σ-Bindungen schieben Elektronendichte ins leere p-Orbital, je mehr Alkylgruppen, desto mehr solche Bindungen – und der +I-Effekt der Alkylgruppen.\n\nNoch stärker stabilisiert Mesomerie: Allyl- und Benzylkationen verteilen die Ladung über das π-System; ein α-Heteroatom mit freiem Paar bildet ein Oxocarbenium- bzw. Iminiumion mit Oktett an allen Atomen. Vinyl- und Phenylkationen sind dagegen sehr instabil.",
+   "nachfragen": [
+    {
+     "f": "Welche Geometrie hat ein Carbeniumion?",
+     "a": "sp²-hybridisiert, trigonal planar, mit einem leeren p-Orbital senkrecht zur Ebene. Deshalb greift das Nucleophil bei SN1 von beiden Seiten an – Racemisierung."
+    }
+   ],
+   "quelle": "Skript S. 73–74"
+  },
+  {
+   "id": "G07",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was ist Hyperkonjugation, und wann wirkt sie?",
+   "antwort": "Hyperkonjugation ist die Überlappung einer besetzten σ-Bindung (meist C–H oder C–C) mit einem benachbarten leeren p-Orbital (Kation), einem einfach besetzten p-Orbital (Radikal) oder einem π*-Orbital (Alken). Dadurch wird Elektronendichte delokalisiert und die Spezies stabilisiert.\n\nSie wirkt nur, wenn die σ-Bindung parallel zum p-Orbital stehen kann, also an einem benachbarten sp³-C mit Drehbarkeit. Sie erklärt, warum tertiäre Kationen und Radikale stabiler sind und warum höher substituierte Alkene stabiler sind (Saytzew).",
+   "nachfragen": [],
+   "quelle": "Skript S. 7, 33, 73"
+  },
+  {
+   "id": "G08",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Wann ist ein Molekül aromatisch, und warum reagiert Benzol mit Br₂ nicht wie ein Alken?",
+   "antwort": "Hückel: cyclisch, planar, durchgehend konjugiert (jedes Ringatom mit p-Orbital) und 4n+2 π-Elektronen. Benzol hat 6.\n\nEine Addition würde die Aromatizität dauerhaft zerstören. Deshalb braucht Benzol ein starkes Elektrophil (Br₂ mit FeBr₃ als Lewis-Säure), bildet den Wheland-Komplex und gibt dann ein Proton ab, statt ein Nucleophil zu addieren: So wird die Aromatizität zurückgewonnen – Substitution statt Addition.",
+   "nachfragen": [],
+   "quelle": "Skript S. 48"
+  },
+  {
+   "id": "G09",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Zeichnen Sie das Energiediagramm einer SEAr. Welcher Schritt ist geschwindigkeitsbestimmend?",
+   "antwort": "Zwei Übergangszustände, dazwischen der Wheland-Komplex als Zwischenstufe (lokales Minimum). Der erste Schritt, der Angriff des Aromaten auf das Elektrophil, ist geschwindigkeitsbestimmend, weil dabei die Aromatizität verloren geht – hohe Barriere.\n\nDie Rearomatisierung durch Abgabe des Protons ist stark exotherm und hat eine kleine Barriere. Nach Hammond liegt dieser Übergangszustand früh und ähnelt dem Wheland-Komplex; deshalb reicht eine schwache Base wie HSO₄⁻, und es gibt keinen kinetischen Isotopeneffekt.",
+   "nachfragen": [],
+   "quelle": "Skript S. 48–49"
+  },
+  {
+   "id": "G10",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum dirigiert eine NH₂- oder OH-Gruppe nach ortho/para, eine NO₂-Gruppe nach meta – und Halogene?",
+   "antwort": "Entscheidend ist die Stabilität des Wheland-Komplexes. Bei o/p-Angriff gibt es eine Grenzstruktur, in der die positive Ladung direkt am Substituenten-tragenden C sitzt. Ein +M-Substituent kann sie dann mit seinem freien Paar übernehmen (Oniumstruktur, alle Atome mit Oktett) – o/p bevorzugt, aktivierend.\n\nBei NO₂ (−M, −I) liegt bei o/p-Angriff die positive Ladung direkt neben dem positivierten N – sehr ungünstig. Meta vermeidet das, ist also „am wenigsten schlecht“. Halogene: −I überwiegt, sie desaktivieren; ihr +M stabilisiert aber den o/p-Wheland-Komplex, deshalb trotzdem o/p.",
+   "nachfragen": [
+    {
+     "f": "Wie stellen Sie p-Bromanilin aus Benzol her?",
+     "a": "Nitrieren, dann zuerst zum Anilin reduzieren (H₂, Pd/C), erst dann bromieren – NO₂ würde meta dirigieren. Weil Anilin zu reaktiv ist (Mehrfachbromierung), schützt man es als Acetanilid."
+    }
+   ],
+   "quelle": "Skript S. 55–59"
+  },
+  {
+   "id": "G11",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum ist die radikalische Bromierung viel selektiver als die Chlorierung?",
+   "antwort": "Entscheidend ist der H-Abstraktionsschritt. Mit Cl· ist er exotherm, nach Hammond liegt der Übergangszustand früh und ähnelt den Edukten; der Radikalcharakter am C ist kaum ausgebildet, die Stabilität des entstehenden Radikals spielt wenig Rolle – unselektiv.\n\nMit Br· ist der Schritt endotherm, der Übergangszustand ist spät und produktähnlich; das Alkylradikal ist schon weitgehend gebildet, seine Stabilität (tertiär > sekundär > primär) senkt die Barriere deutlich – sehr selektiv. Das Bell-Evans-Polanyi-Prinzip sagt dasselbe: in einer Reaktionsreihe sinkt die Aktivierungsenergie mit der Reaktionsenthalpie.",
+   "nachfragen": [],
+   "quelle": "Skript S. 38–40"
+  },
+  {
+   "id": "G12",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was ist der Unterschied zwischen kinetischer und thermodynamischer Kontrolle?",
+   "antwort": "Kinetisch kontrolliert entsteht das Produkt mit der kleinsten Aktivierungsenergie am schnellsten: tiefe Temperatur, kurze Zeit, irreversible Bedingungen. Thermodynamisch kontrolliert entsteht das stabilste Produkt (kleinstes ΔG): höhere Temperatur, lange Zeit, und die Reaktion muss reversibel sein, damit sich das Gleichgewicht einstellt.\n\nBeispiel: Diels-Alder mit Furan – das endo-Produkt ist kinetisch, das exo-Produkt thermodynamisch bevorzugt.",
+   "nachfragen": [],
+   "quelle": "Skript S. 25–26"
+  },
+  {
+   "id": "G13",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was ist der Unterschied zwischen Nucleophilie und Basizität?",
+   "antwort": "Basizität ist Thermodynamik: Lage des Gleichgewichts mit einem Proton, gemessen am pKs der konjugierten Säure. Nucleophilie ist Kinetik: wie schnell ein Teilchen ein Elektrophil, meist ein C-Atom, angreift.\n\nBei gleichem angreifendem Atom laufen beide parallel (RO⁻ > HO⁻ > RCOO⁻). In einer Gruppe des Periodensystems ist es in protischen Lösungsmitteln umgekehrt: I⁻ > Br⁻ > Cl⁻ > F⁻, weil große Ionen schwach solvatisiert und gut polarisierbar sind. Sterisch gehinderte Basen wie KOtBu oder LDA sind stark basisch, aber kaum nucleophil.",
+   "nachfragen": [
+    {
+     "f": "Welche Lösungsmittel für SN2?",
+     "a": "Polar-aprotisch (DMSO, DMF, Aceton): Sie solvatisieren das Kation, lassen das anionische Nucleophil aber „nackt“ und reaktiv. Protische Lösungsmittel binden das Nucleophil über H-Brücken."
+    }
+   ],
+   "quelle": "Skript S. 66–68, 79"
+  },
+  {
+   "id": "G14",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was macht eine gute Abgangsgruppe aus? Warum ist OH⁻ schlecht, und wie aktiviert man einen Alkohol?",
+   "antwort": "Eine gute Abgangsgruppe ist eine schwache Base, also die konjugierte Base einer starken Säure; sie trägt die negative Ladung gut. Reihe: N₂ > TfO⁻ > I⁻ > Br⁻ ≈ TsO⁻ > H₂O > Cl⁻ ≫ F⁻, HO⁻.\n\nHO⁻ ist eine starke Base (pKs von Wasser ≈ 15,7) und geht nicht. Man macht daraus eine Abgangsgruppe durch Protonierung (dann geht H₂O), durch Umwandlung in ein Sulfonat (TsCl, MsCl), mit Phosphorreagenzien (PBr₃, Appel, Mitsunobu – Triebkraft P=O) oder mit SOCl₂.",
+   "nachfragen": [],
+   "quelle": "Skript S. 69, 81–83"
+  },
+  {
+   "id": "G15",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Woran erkennen Sie, ob eine Substitution nach SN1 oder SN2 läuft?",
+   "antwort": "Substrat: tertiär, Allyl, Benzyl → SN1 (stabiles Carbeniumion); Methyl, primär → SN2 (Rückseite frei); sekundär hängt von den Bedingungen ab. Nucleophil: stark und anionisch → SN2; schwach, oft das Lösungsmittel (Solvolyse) → SN1. Lösungsmittel: polar-protisch → SN1, polar-aprotisch → SN2.\n\nKinetik: SN1 erster Ordnung (nur Substrat), SN2 zweiter Ordnung. Stereochemie: SN1 Racemisierung, SN2 Inversion. SN1 kann Umlagerungen zeigen.",
+   "nachfragen": [],
+   "quelle": "Skript S. 70–80"
+  },
+  {
+   "id": "G16",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum muss bei der E2 das Proton antiperiplanar zur Abgangsgruppe stehen?",
+   "antwort": "Die neue π-Bindung entsteht aus dem σ(C–H)-Orbital und dem σ*(C–AGG)-Orbital. Die beiden müssen parallel, also koplanar stehen, damit sie überlappen. Antiperiplanar (Diederwinkel 180°) ist die gestaffelte Konformation mit bester Überlappung und ohne ekliptische Spannung; syn-periplanar wäre ekliptisch und ungünstig.\n\nFolge: Die E2 ist stereospezifisch, aus einem Diastereomer entsteht ein bestimmtes E- oder Z-Alken. Am Cyclohexan müssen H und AGG beide axial stehen.",
+   "nachfragen": [
+    {
+     "f": "Saytzew oder Hofmann?",
+     "a": "Kleine Basen liefern meist das höher substituierte Saytzew-Alken (thermodynamisch stabiler, Hyperkonjugation). Sperrige Basen wie KOtBu greifen das zugänglichere Proton an und liefern das Hofmann-Produkt."
+    }
+   ],
+   "quelle": "Skript S. 97–99"
+  },
+  {
+   "id": "G17",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was besagt die Markovnikov-Regel, und warum liefert die Hydroborierung trotzdem den anti-Markovnikov-Alkohol?",
+   "antwort": "Markovnikov: Bei der Addition von H–X an ein unsymmetrisches Alken geht das H⁺ so an die Doppelbindung, dass das stabilere, höher substituierte Carbeniumion entsteht; das Nucleophil landet am höher substituierten C.\n\nBei der Hydroborierung ist B das Elektrophil (B^δ+–H^δ−). Bor geht an das weniger substituierte C – aus sterischen Gründen und weil sich im Vierzentren-Übergangszustand die positive Partialladung am höher substituierten C besser aufbaut. Das Hydrid landet am höher substituierten C. Nach Oxidation mit H₂O₂/NaOH steht die OH-Gruppe dort, wo B war: anti-Markovnikov, syn und mit Retention.",
+   "nachfragen": [],
+   "quelle": "Skript S. 105, 114–116"
+  },
+  {
+   "id": "G18",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Was ist der Unterschied zwischen Übergangszustand und Zwischenstufe – und zwischen Proton und Wasserstoffatom?",
+   "antwort": "Ein Übergangszustand ist ein Energiemaximum auf der Reaktionskoordinate, hat praktisch keine Lebensdauer und ist nicht isolierbar (Zeichen ‡). Eine Zwischenstufe ist ein lokales Minimum, reaktiv, aber real existierend, etwa ein Carbeniumion oder der Wheland-Komplex.\n\nEin Proton H⁺ hat kein Elektron; es wird heterolytisch übertragen – „die Base abstrahiert das Proton“. Ein Wasserstoffatom H· hat ein Elektron; es wird bei Radikalreaktionen homolytisch abstrahiert. Der Prüfer achtet auf diese Wortwahl.",
+   "nachfragen": [],
+   "quelle": "Skript S. 25, Protokolle"
+  },
+  {
+   "id": "G19",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Warum ist das Benzylradikal stabil, das Phenylradikal nicht? Welche Geometrie haben Alkylradikale?",
+   "antwort": "Beim Benzylradikal steht das einfach besetzte p-Orbital parallel zum π-System, das Elektron delokalisiert über den Ring. Beim Phenylradikal sitzt es in einem sp²-Orbital in der Ringebene, orthogonal zum π-System – keine Konjugation, sehr instabil.\n\nAlkylradikale sind nahezu planar (flache Pyramide mit schneller Inversion); das einfach besetzte Orbital hat fast reinen p-Charakter, weil s-Anteil in den besetzten Bindungen nützlicher ist. Stabilität: tertiär > sekundär > primär > Methyl (Hyperkonjugation), Allyl und Benzyl noch stabiler.",
+   "nachfragen": [],
+   "quelle": "Skript S. 32–34"
+  },
+  {
+   "id": "G20",
+   "stapel": "grundlagen",
+   "typ": "konzept",
+   "frage": "Welche Pfeile gibt es in der Organischen Chemie, und was bedeuten sie?",
+   "antwort": "Reaktionspfeil: Edukt geht in Produkt über. Gleichgewichtspfeil (zwei Halbpfeile): reversible Reaktion. Mesomeriepfeil (Doppelspitze): verbindet Grenzstrukturen desselben Moleküls, keine Reaktion. Gebogener Pfeil mit voller Spitze: Bewegung eines Elektronenpaars; Halbpfeil (Angelhaken): Bewegung eines Elektrons (Radikalchemie).\n\nElektronenpfeile starten immer an einem Elektronenpaar oder an einer Bindung, nie an einem H oder einer positiven Ladung, und enden am Atom oder an der Stelle der neuen Bindung.",
+   "nachfragen": [],
+   "quelle": "Skript S. 26–27; Seminar ÜZ 3"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<title>OC I · Karten</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Startseite -->
+  <section id="start" class="ansicht">
+    <header class="kopf">
+      <h1>OC I · Karten</h1>
+      <p class="grau" id="deckinfo">Lade Karten …</p>
+    </header>
+
+    <div id="fortsetzen" class="block" hidden>
+      <button class="gross primaer" id="btn-fortsetzen">Fortsetzen</button>
+    </div>
+
+    <div class="block">
+      <h2>Stapel</h2>
+      <div id="stapelliste"></div>
+    </div>
+
+    <div class="block">
+      <h2>Modus</h2>
+      <div class="segment" role="radiogroup">
+        <button data-modus="alle" class="seg" role="radio">Alle</button>
+        <button data-modus="fehler" class="seg" role="radio">Nur Fehler <span id="fehlerzahl" class="grau"></span></button>
+      </div>
+      <label class="schalter"><input type="checkbox" id="mischen"> <span>Mischen</span></label>
+    </div>
+
+    <div class="block">
+      <button class="gross primaer" id="btn-start">Start</button>
+    </div>
+
+    <div class="block klein">
+      <button class="leise" id="btn-aktualisieren">Karten aktualisieren</button>
+      <label class="leise dateiwahl">Kartendatei importieren<input type="file" id="datei" accept=".zip,application/zip"></label>
+      <button class="leise" id="btn-reset">Zurücksetzen</button>
+      <p id="meldung" class="grau" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Lernansicht -->
+  <section id="lernen" class="ansicht" hidden>
+    <header class="leiste">
+      <button class="leise" id="btn-zurueck" aria-label="Zur Startseite">Übersicht</button>
+      <span id="zaehler" class="grau">0 / 0</span>
+    </header>
+
+    <article id="karte">
+      <p id="k-frage" class="frage"></p>
+
+      <button id="k-zeigen" class="tippflaeche">Tippen für Antwort</button>
+
+      <div id="k-name" hidden>
+        <p class="antwortname" id="k-name-text"></p>
+        <div class="bewertung" id="b-name">
+          <button class="bew falsch" data-feld="name" data-ok="0">Name falsch</button>
+          <button class="bew richtig" data-feld="name" data-ok="1">Name richtig</button>
+        </div>
+      </div>
+
+      <button id="k-mech-zeigen" class="gross" hidden>Mechanismus</button>
+
+      <div id="k-mech" hidden>
+        <ul id="k-bed" class="bedingungen"></ul>
+        <div id="k-bilder" class="bilder" title="Tippen für Vollbild"></div>
+        <div class="bewertung" id="b-mech">
+          <button class="bew falsch" data-feld="mech" data-ok="0">Mechanismus falsch</button>
+          <button class="bew richtig" data-feld="mech" data-ok="1">Mechanismus richtig</button>
+        </div>
+      </div>
+
+      <div id="k-antwort" hidden>
+        <div id="k-antwort-text" class="antworttext"></div>
+        <div class="bewertung" id="b-konzept">
+          <button class="bew falsch" data-feld="konzept" data-ok="0">Falsch</button>
+          <button class="bew richtig" data-feld="konzept" data-ok="1">Richtig</button>
+        </div>
+      </div>
+
+      <details id="k-nachfragen" hidden>
+        <summary>Typische Nachfragen</summary>
+        <div id="k-nachfragen-liste"></div>
+      </details>
+
+      <p id="k-fuss" class="fuss grau"></p>
+    </article>
+
+    <div id="ende" hidden>
+      <p class="frage">Stapel durch.</p>
+      <p class="grau" id="ende-info"></p>
+      <button class="gross primaer" id="btn-ende">Zur Übersicht</button>
+    </div>
+  </section>
+
+  <!-- Vollbild -->
+  <div id="vollbild" hidden>
+    <div class="vb-leiste">
+      <button class="leise" id="vb-kleiner" aria-label="Verkleinern">−</button>
+      <span id="vb-stufe" class="grau">100 %</span>
+      <button class="leise" id="vb-groesser" aria-label="Vergrößern">+</button>
+      <button class="leise" id="vb-zu">Schließen</button>
+    </div>
+    <div id="vb-inhalt"></div>
+  </div>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
