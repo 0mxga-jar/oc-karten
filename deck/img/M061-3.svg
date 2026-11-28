@@ -196,7 +196,7 @@
  <path transform="matrix(.99711 0 0 -.99711 15.032 118)" d="m72.65-2.7377v-8.082" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
   <use x="103.91156" y="118.741576" xlink:href="#i"/>
-  <use x="104.532758" y="111.451723" xlink:href="#k"/>
+  <use x="104.532758" y="108.471369" xlink:href="#k"/>
  </g>
  <path transform="matrix(.99711 0 0 -.99711 15.032 118)" d="m78.707 2.6842h8.4385" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
@@ -245,7 +245,7 @@
  <path transform="matrix(.99711 0 0 -.99711 177.73 96.435)" d="m72.649-2.7406v-8.082" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
   <use x="266.604599" y="97.180124" xlink:href="#i"/>
-  <use x="267.225797" y="89.890272" xlink:href="#k"/>
+  <use x="267.225797" y="86.909917" xlink:href="#k"/>
  </g>
  <path transform="matrix(.99711 0 0 -.99711 177.73 96.435)" d="m78.705 2.6852h8.4424" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>

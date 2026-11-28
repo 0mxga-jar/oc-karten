@@ -1,6 +1,6 @@
 {
  "version": 1,
- "erstellt": "2026-11-28 17:20",
+ "erstellt": "2026-11-28 17:58",
  "vollstaendig": true,
  "karten": [
   {
@@ -569,8 +569,7 @@
     "img/M020-5.svg",
     "img/M020-6.svg",
     "img/M020-7.svg",
-    "img/M020-8.svg",
-    "img/M020-9.svg"
+    "img/M020-8.svg"
    ],
    "nachfragen": [
     {
@@ -636,7 +635,8 @@
     "img/M022-5.svg",
     "img/M022-6.svg",
     "img/M022-7.svg",
-    "img/M022-8.svg"
+    "img/M022-8.svg",
+    "img/M022-9.svg"
    ],
    "nachfragen": [
     {
@@ -1704,8 +1704,7 @@
     "img/M061-2.svg",
     "img/M061-3.svg",
     "img/M061-4.svg",
-    "img/M061-5.svg",
-    "img/M061-6.svg"
+    "img/M061-5.svg"
    ],
    "nachfragen": [
     {
@@ -2514,8 +2513,7 @@
     "img/M088-3.svg",
     "img/M088-4.svg",
     "img/M088-5.svg",
-    "img/M088-6.svg",
-    "img/M088-7.svg"
+    "img/M088-6.svg"
    ],
    "nachfragen": [
     {

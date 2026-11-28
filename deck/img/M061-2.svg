@@ -192,7 +192,7 @@
   <use x="44.682183" y="81.260888" xlink:href="#c"/>
   <use x="49.134138" y="79.77159" xlink:href="#e"/>
   <use x="67.852474" y="79.77159" xlink:href="#g"/>
-  <use x="68.473098" y="83.692578" xlink:href="#k"/>
+  <use x="68.473098" y="86.669182" xlink:href="#k"/>
  </g>
  <path transform="matrix(.99619 0 0 -.99619 30.208 79.772)" d="m28.185 3.4331h7.6111" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
@@ -211,7 +211,7 @@
  <path transform="matrix(.99619 0 0 -.99619 30.208 79.772)" d="m62.947-1.9938v-8.0816" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
   <use x="124.422891" y="79.77159" xlink:href="#g"/>
-  <use x="125.043515" y="72.488474" xlink:href="#j"/>
+  <use x="125.043515" y="69.510874" xlink:href="#j"/>
   <use x="131.866393" y="79.77159" xlink:href="#z"/>
   <use x="138.621078" y="79.77159" xlink:href="#y"/>
   <use x="142.480756" y="81.260888" xlink:href="#x"/>
@@ -253,7 +253,7 @@
  <path transform="matrix(.99619 0 0 -.99619 176.9 100.1)" d="m72.651-2.7379v-8.0816" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
   <use x="265.700004" y="100.840925" xlink:href="#g"/>
-  <use x="266.320628" y="93.557809" xlink:href="#k"/>
+  <use x="266.320628" y="90.580209" xlink:href="#k"/>
  </g>
  <path transform="matrix(.99619 0 0 -.99619 176.9 100.1)" d="m78.706 2.6851h8.4384" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width=".59776"/>
  <g>
