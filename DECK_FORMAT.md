@@ -83,4 +83,4 @@ Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereic
 
 ## Decks erzeugen
 
-Die Decks werden im privaten Repo `oc-pruefung` mit `tools/build_deck.py` aus `data/mechanismen.json`, `data/konzepte.json` und den Zeichnungen erzeugt und liegen dort unter `decks/`. In diesem Repo liegen keine Karten.
+Die Decks werden im privaten Repo `oc-pruefung` mit `tools/build_deck.py` aus `data/pruefungsfragen.json`, `data/mechanismen.json`, `data/konzepte.json` und den Zeichnungen erzeugt und zusätzlich nach `decks/` dieses Repos kopiert (mitgelieferte Decks). `decks/index.json` listet sie: `{"decks": [{"id", "datei", "erstellt", "hash"}]}`. Ändert sich der Inhalt eines Decks, ändert sich `erstellt`, und die App lädt es beim nächsten Start neu.

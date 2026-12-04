@@ -2,16 +2,16 @@
 
 Kleine Lern-App (PWA) zum Üben von Reaktionsmechanismen. Statisches HTML/CSS/JS ohne Build-Schritt, läuft nach dem ersten Öffnen offline.
 
-**Die App enthält keine Karten.** Decks werden als ZIP-Datei über „Deck importieren“ vom Gerät eingelesen; die App lädt nichts nach. Format: [DECK_FORMAT.md](DECK_FORMAT.md).
+**Die Karten sind mitgeliefert.** Beim Start liest die App `decks/index.json`, installiert fehlende Decks und ersetzt veraltete; der Lernfortschritt bleibt erhalten. Offline arbeitet sie mit dem gespeicherten Stand. Zusätzliche Decks lassen sich als ZIP über „Deck importieren“ einlesen. Format: [DECK_FORMAT.md](DECK_FORMAT.md).
 
 **Installation auf Android:** Seite in Chrome öffnen → Menü (⋮) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
 
 **Bedienung**
-- Deck importieren → Decks ankreuzen → Start.
+- Decks ankreuzen → Start.
 - Karte: Frage → Tippen → Name → „Name richtig/falsch“ → „Mechanismus“ (Bedingungen und Bilder; Tippen auf ein Bild öffnet das Vollbild mit −/+) → „Mechanismus richtig/falsch“ → nächste Karte.
 - „‹ Vorige“ geht eine Karte zurück und nimmt deren Bewertung zurück.
 - „Nur Fehler“ wiederholt die Karten, deren letzte Bewertung „falsch“ war.
 - Mechanismen und Grundlagen sind getrennte Bereiche und werden nie gemischt.
-- „Decks verwalten“ → „Entfernen“ löscht ein Deck vom Gerät.
+- „Decks verwalten“ → „Entfernen“ löscht ein Deck vom Gerät; mitgelieferte Decks bleiben dann entfernt, bis man „Mitgelieferte Decks wiederherstellen“ wählt.
 
-**Dateien:** `index.html`, `style.css`, `app.js` (Oberfläche), `logic.js` (Logik), `sw.js` (Offline), `manifest.webmanifest`, `icons/`.
+**Dateien:** `index.html`, `style.css`, `app.js` (Oberfläche), `logic.js` (Logik), `sw.js` (Offline), `manifest.webmanifest`, `icons/`, `decks/` (mitgelieferte Decks, erzeugt im privaten Repo mit `tools/build_deck.py`).

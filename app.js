@@ -1,9 +1,12 @@
 /* OC-Karten – Oberfläche. Logik in logic.js (OCLogic).
-   Die App enthält keine Karten und lädt nichts nach: jedes Deck wird als ZIP-Datei importiert. */
+   Die Karten werden mitgeliefert: decks/index.json listet die Deck-ZIPs. Beim Start installiert die App
+   fehlende Decks und ersetzt veraltete (Vergleich über „erstellt“); der Lernfortschritt hängt an der
+   Karten-ID und bleibt erhalten. Vom Nutzer entfernte mitgelieferte Decks werden nicht wieder geladen,
+   bis er sie wiederherstellt. Eigene Decks lassen sich zusätzlich als ZIP importieren. */
 (function () {
   "use strict";
   var L = window.OCLogic;
-  var LS_F = "oc.fortschritt", LS_E = "oc.einstellungen.v2", LS_S = "oc.sitzung.v2";
+  var LS_F = "oc.fortschritt", LS_E = "oc.einstellungen.v2", LS_S = "oc.sitzung.v2", LS_A = "oc.ausgeblendet";
   var REF_PX = 340; // 12 cm Zeilenbreite = 340 pt (SVG-Maße sind pt, der Browser liest sie als px)
   var BILD_SKALA = 4 / 3; // pt -> CSS-px: 10-pt-Formelschrift ≈ 13 px; breite Zeilen werden per max-width begrenzt
   var VERLAUF_MAX = 30;
@@ -14,6 +17,9 @@
     fortschritt: lade(LS_F, {}),
     einst: lade(LS_E, null),
     sitzung: lade(LS_S, null),
+    ausgeblendet: lade(LS_A, {}),   // vom Nutzer entfernte mitgelieferte Decks
+    mitgeliefert: {},               // deckId -> true (laut decks/index.json)
+    laedt: false,
     schritt: null
   };
   if (!zustand.einst || !zustand.einst.decks) {
@@ -146,10 +152,52 @@
     });
   }
 
+  /* ---------- Mitgelieferte Decks ---------- */
+  function ladeMitgelieferte() {
+    zustand.laedt = true; zeigeStart();
+    return fetch("decks/index.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (idx) {
+      var liste = (idx && idx.decks) || [], neu = 0, akt = 0;
+      liste.forEach(function (e) { zustand.mitgeliefert[e.id] = true; });
+      var kette = Promise.resolve();
+      liste.forEach(function (e) {
+        if (zustand.ausgeblendet[e.id]) return;
+        var da = zustand.decks[e.id];
+        if (da && da.erstellt === e.erstellt) return;
+        kette = kette.then(function () {
+          return fetch("decks/" + e.datei, { cache: "no-store" }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.arrayBuffer();
+          }).then(function (buf) {
+            return importiereDatei({ name: e.datei, arrayBuffer: function () { return Promise.resolve(buf); } });
+          }).then(function () { if (da) akt++; else neu++; })
+            .catch(function (err) { meldung("Deck „" + e.datei + "“ konnte nicht geladen werden: " + err.message); });
+        });
+      });
+      return kette.then(function () {
+        if (neu && !akt) meldung(neu === 1 ? "1 Deck geladen." : neu + " Decks geladen.");
+        else if (neu || akt) meldung("Karten aktualisiert (" + (neu + akt) + (neu + akt === 1 ? " Deck" : " Decks") + "). Der Fortschritt bleibt erhalten.");
+      });
+    }).catch(function () {
+      if (!Object.keys(zustand.decks).length) meldung("Keine Karten geladen: Beim ersten Start braucht die App eine Internetverbindung.");
+    }).then(function () { zustand.laedt = false; zeigeStart(); });
+  }
+
+  function stelleWiederHer() {
+    zustand.ausgeblendet = {}; speichere(LS_A, {});
+    return ladeMitgelieferte();
+  }
+
   function entferne(id) {
     var d = zustand.decks[id];
     if (!d) return Promise.resolve();
-    if (!window.confirm("Deck „" + d.name + "“ entfernen? Der Lernfortschritt bleibt gespeichert, falls du es später wieder importierst.")) return Promise.resolve();
+    var mit = !!zustand.mitgeliefert[id];
+    var frage = "Deck „" + d.name + "“ entfernen? Der Lernfortschritt bleibt gespeichert." +
+      (mit ? " Unter „Decks verwalten“ kannst du es wiederherstellen." : "");
+    if (!window.confirm(frage)) return Promise.resolve();
+    if (mit) { zustand.ausgeblendet[id] = true; speichere(LS_A, zustand.ausgeblendet); }
     return loescheDeckDB(id).then(function () {
       zustand.decks = L.entferneDeck(zustand.decks, id);
       setzeBildUrls(id, {});
@@ -170,10 +218,11 @@
     var alle = L.sortDecks(zustand.decks);
     var leer = alle.length === 0;
     var zahl = alle.reduce(function (s, d) { return s + d.karten.length; }, 0);
-    $("deckinfo").textContent = leer ? "Noch kein Deck importiert." : alle.length + (alle.length === 1 ? " Deck · " : " Decks · ") + zahl + " Karten";
-    $("leer").hidden = !leer;
+    $("deckinfo").textContent = leer ? (zustand.laedt ? "Karten werden geladen …" : "Keine Karten vorhanden.") : alle.length + (alle.length === 1 ? " Deck · " : " Decks · ") + zahl + " Karten";
+    $("leer").hidden = !leer || zustand.laedt;
     $("auswahl").hidden = leer;
-    $("verwaltung").hidden = leer;
+    $("verwaltung").hidden = leer && !Object.keys(zustand.ausgeblendet).length;
+    $("btn-wiederherstellen").hidden = !Object.keys(zustand.ausgeblendet).length;
     $("btn-reset").hidden = leer;
     if (!leer) {
       if (!hatDecks(zustand.einst.bereich)) {
@@ -424,6 +473,7 @@
       b.addEventListener("click", function () { zustand.einst.bereich = b.dataset.bereich; speichere(LS_E, zustand.einst); zeigeStart(); });
     });
     $("mischen").addEventListener("change", function () { zustand.einst.mischen = $("mischen").checked; speichere(LS_E, zustand.einst); });
+    $("btn-wiederherstellen").addEventListener("click", stelleWiederHer);
     $("datei").addEventListener("change", function () { var f = $("datei").files; if (f && f.length) importiere(f); $("datei").value = ""; });
     $("btn-reset").addEventListener("click", function () {
       if (!window.confirm("Alle Bewertungen und die laufende Sitzung löschen? Die Decks bleiben.")) return;
@@ -443,10 +493,11 @@
       zustand.decks = r.decks;
       Object.keys(r.bilder).forEach(function (k) { zustand.bildUrls[k] = URL.createObjectURL(r.bilder[k]); });
       zeigeStart();
-    }).catch(function (e) { meldung("Speicher nicht verfügbar: " + e.message); zeigeStart(); });
+    }).catch(function (e) { meldung("Speicher nicht verfügbar: " + e.message); zeigeStart(); })
+      .then(ladeMitgelieferte);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   }
 
-  window.OCApp = { zustand: zustand, importiere: importiere, entferne: entferne };
+  window.OCApp = { zustand: zustand, importiere: importiere, entferne: entferne, ladeMitgelieferte: ladeMitgelieferte };
   init();
 })();
