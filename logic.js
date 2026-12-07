@@ -104,12 +104,16 @@
     return out;
   }
 
-  /* Karten der gewählten Decks eines Bereichs, in Deck-Reihenfolge und darin nach ID. */
+  /* Karten der gewählten Decks eines Bereichs, in Deck-Reihenfolge und darin nach ID.
+     einst.aus: {kartenId: true} für einzeln ausgeschaltete Karten. */
   function kartenDerAuswahl(decks, einst) {
     var out = [], gesehen = {};
     sortDecks(decks).forEach(function (d) {
       if (d.bereich !== einst.bereich || !einst.decks[d.id]) return;
-      d.karten.forEach(function (k) { if (!gesehen[k.id]) { gesehen[k.id] = 1; out.push(k); } });
+      d.karten.forEach(function (k) {
+        if (einst.aus && einst.aus[k.id]) return; // einzeln ausgeschaltete Karte
+        if (!gesehen[k.id]) { gesehen[k.id] = 1; out.push(k); }
+      });
     });
     return out;
   }

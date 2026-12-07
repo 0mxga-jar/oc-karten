@@ -8,7 +8,8 @@ Kleine Lern-App (PWA) zum Üben von Reaktionsmechanismen. Statisches HTML/CSS/JS
 
 **Bedienung**
 - Decks ankreuzen → Start.
-- Karte: Frage → Tippen → Name → „Name richtig/falsch“ → „Mechanismus“ (Bedingungen und Bilder; Tippen auf ein Bild öffnet das Vollbild mit −/+) → „Mechanismus richtig/falsch“ → nächste Karte.
+- Deck antippen (Name oder ›): Liste aller Karten. Haken = Karte wird abgefragt; Text antippen zeigt die ganze Karte mit Antwort, Bildern und Nachfragen, mit ‹ › blättern.
+- Karte: Frage → Tippen → Name → „Name richtig/falsch“ → „Mechanismus“ (Bedingungen, Bilder, darunter Varianten, erklärte Bedingungen und Nachfragen; Antwort einer Nachfrage durch Tippen) → „Mechanismus richtig/falsch“ → nächste Karte. Tippen auf ein Bild öffnet das Vollbild mit −/+.
 - „‹ Vorige“ geht eine Karte zurück und nimmt deren Bewertung zurück.
 - „Nur Fehler“ wiederholt die Karten, deren letzte Bewertung „falsch“ war.
 - Mechanismen und Grundlagen sind getrennte Bereiche und werden nie gemischt.

@@ -25,6 +25,8 @@
   if (!zustand.einst || !zustand.einst.decks) {
     zustand.einst = { bereich: "mechanismen", decks: {}, modus: "alle", mischen: true };
   }
+  if (!zustand.einst.aus) zustand.einst.aus = {}; // einzeln ausgeschaltete Karten
+  var deckSicht = { id: null, pos: 0, scroll: 0 };
 
   function $(id) { return document.getElementById(id); }
   function lade(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -214,7 +216,7 @@
   }
 
   function zeigeStart() {
-    $("lernen").hidden = true; $("start").hidden = false;
+    ["lernen", "deckansicht", "vorschau"].forEach(function (i) { $(i).hidden = true; }); $("start").hidden = false;
     var alle = L.sortDecks(zustand.decks);
     var leer = alle.length === 0;
     var zahl = alle.reduce(function (s, d) { return s + d.karten.length; }, 0);
@@ -238,13 +240,20 @@
       var liste = $("deckliste"); liste.innerHTML = "";
       alle.forEach(function (d) {
         if (d.bereich !== zustand.einst.bereich) return;
-        var f = d.karten.filter(function (k) { return L.istFehler(zustand.fortschritt, k.id); }).length;
+        var aktiv = d.karten.filter(function (k) { return istAktiv(k.id); });
+        var f = aktiv.filter(function (k) { return L.istFehler(zustand.fortschritt, k.id); }).length;
         var row = el("div", "stapel");
-        var lab = el("label");
+        var lab = el("label", "wahl");
         var cb = el("input"); cb.type = "checkbox"; cb.checked = !!zustand.einst.decks[d.id]; cb.dataset.deck = d.id;
+        cb.setAttribute("aria-label", d.name + " abfragen");
         cb.addEventListener("change", function () { zustand.einst.decks[d.id] = cb.checked; speichere(LS_E, zustand.einst); zeigeStart(); });
-        lab.appendChild(cb); lab.appendChild(el("span", "", d.name));
-        row.appendChild(lab); row.appendChild(el("span", "grau", d.karten.length + (f ? " · " + f + " Fehler" : "")));
+        lab.appendChild(cb);
+        var b = el("button", "deckoeffnen"); b.dataset.deck = d.id;
+        b.appendChild(el("span", "", d.name));
+        var zahl = (aktiv.length < d.karten.length ? aktiv.length + "/" : "") + d.karten.length;
+        b.appendChild(el("span", "grau", zahl + (f ? " · " + f + " Fehler" : "") + " ›"));
+        b.addEventListener("click", function () { zeigeDeck(d.id, true); });
+        row.appendChild(lab); row.appendChild(b);
         liste.appendChild(row);
       });
       Array.prototype.forEach.call(document.querySelectorAll(".seg-modus"), function (b) {
@@ -307,8 +316,7 @@
     $("zaehler").textContent = (s.pos + 1) + " / " + s.ids.length;
     $("k-frage").textContent = k.frage;
     $("k-zeigen").hidden = false;
-    ["k-name", "k-mech-zeigen", "k-mech", "k-antwort", "k-nachfragen"].forEach(function (i) { $(i).hidden = true; });
-    $("k-nachfragen").open = false;
+    ["k-name", "k-mech-zeigen", "k-mech", "k-antwort", "k-extra", "b-mech", "b-konzept"].forEach(function (i) { $(i).hidden = true; });
     Array.prototype.forEach.call(document.querySelectorAll(".bew"), function (b) { b.classList.remove("gewaehlt", "abgeblendet"); });
     $("k-fuss").textContent = k.id;
     // Stand dieser Karte vor der Bewertung merken (für „Vorige“)
@@ -324,7 +332,8 @@
       var box = $("k-antwort-text"); box.innerHTML = "";
       String(k.antwort).split(/\n\n+/).forEach(function (abs) { box.appendChild(el("p", "", abs)); });
       $("k-antwort").hidden = false;
-      zeigeNachfragen(k);
+      baueExtras($("k-extra"), k, false);
+      $("b-konzept").hidden = false;
       zustand.schritt = "antwort";
     } else {
       $("k-name-text").textContent = k.name;
@@ -339,9 +348,18 @@
     var ul = $("k-bed"); ul.innerHTML = "";
     (k.bedingungen || []).forEach(function (b) { ul.appendChild(el("li", "", b)); });
     ul.hidden = !(k.bedingungen && k.bedingungen.length);
-    var box = $("k-bilder"); box.innerHTML = "";
+    fuelleBilder($("k-bilder"), a.deck, k);
+    $("k-mech").hidden = false;
+    baueExtras($("k-extra"), k, false);
+    $("b-mech").hidden = false;
+    zustand.schritt = "mech";
+  }
+
+  /* Mechanismus-Bilder einer Karte in einen Behälter setzen */
+  function fuelleBilder(box, deckId, k) {
+    box.innerHTML = "";
     (k.bilder || []).forEach(function (p) {
-      var url = zustand.bildUrls[a.deck + "|" + p];
+      var url = zustand.bildUrls[deckId + "|" + p];
       if (!url) return;
       var img = document.createElement("img");
       img.alt = k.name + " (" + p + ")";
@@ -355,20 +373,124 @@
     });
     if (!box.querySelector("img")) box.appendChild(el("p", "grau", "Kein Bild vorhanden."));
     else box.appendChild(el("p", "bildhinweis", "Tippen für Vollbild"));
-    $("k-mech").hidden = false;
-    zeigeNachfragen(k);
-    zustand.schritt = "mech";
   }
 
-  function zeigeNachfragen(k) {
+  /* „Label: Text“ -> Label fett */
+  function absatz(text) {
+    var p = el("p");
+    var m = /^([^:\n]{2,60}):\s+([\s\S]+)$/.exec(text);
+    if (m) { p.appendChild(el("strong", "", m[1] + ": ")); p.appendChild(document.createTextNode(m[2])); }
+    else p.textContent = text;
+    return p;
+  }
+
+  /* Varianten, erklärte Bedingungen und Nachfragen. offen: Antworten der Nachfragen gleich zeigen */
+  function baueExtras(box, k, offen) {
+    box.innerHTML = "";
+    var teile = 0;
+    function abschnitt(titel, eintraege, klasse) {
+      if (!eintraege || !eintraege.length) return;
+      var sec = el("section", "abschnitt " + klasse);
+      sec.appendChild(el("h3", "", titel));
+      eintraege.forEach(function (t) { sec.appendChild(absatz(t)); });
+      box.appendChild(sec); teile++;
+    }
+    abschnitt("Varianten und Alternativen", k.varianten, "varianten");
+    abschnitt("Bedingungen erklärt", k.warum, "warum");
     var n = k.nachfragen || [];
-    var liste = $("k-nachfragen-liste"); liste.innerHTML = "";
-    n.forEach(function (x) {
-      var d = el("div", "nachfrage");
-      d.appendChild(el("p", "f", x.f)); d.appendChild(el("p", "a", x.a));
-      liste.appendChild(d);
+    if (n.length) {
+      var sec = el("section", "abschnitt nachfragen");
+      sec.appendChild(el("h3", "", "Nachfragen"));
+      n.forEach(function (x) {
+        var d = el("details", "nachfrage"); if (offen) d.open = true;
+        d.appendChild(el("summary", "f", x.f));
+        d.appendChild(el("p", "a", x.a));
+        sec.appendChild(d);
+      });
+      box.appendChild(sec); teile++;
+    }
+    box.hidden = teile === 0;
+  }
+
+  /* ---------- Deck-Ansicht ---------- */
+  function istAktiv(id) { return !zustand.einst.aus[id]; }
+  function setzeAktiv(id, an) {
+    if (an) delete zustand.einst.aus[id]; else zustand.einst.aus[id] = true;
+    speichere(LS_E, zustand.einst);
+  }
+  function deckZahl() {
+    var d = zustand.decks[deckSicht.id]; if (!d) return;
+    var n = d.karten.filter(function (k) { return istAktiv(k.id); }).length;
+    $("deck-zahl").textContent = n + " von " + d.karten.length + " aktiv";
+  }
+  function zeigeDeck(id, neu) {
+    var d = zustand.decks[id];
+    if (!d) return zeigeStart();
+    deckSicht.id = id;
+    if (neu) { deckSicht.scroll = 0; try { history.pushState({ oc: "deck" }, ""); } catch (e) {} }
+    ["start", "lernen", "vorschau"].forEach(function (i) { $(i).hidden = true; });
+    $("deckansicht").hidden = false;
+    $("deck-titel").textContent = d.name;
+    deckZahl();
+    var liste = $("kartenliste"); liste.innerHTML = "";
+    d.karten.forEach(function (k, i) {
+      var row = el("div", "kartenzeile");
+      row.classList.toggle("aus", !istAktiv(k.id));
+      var lab = el("label", "wahl");
+      var cb = el("input"); cb.type = "checkbox"; cb.checked = istAktiv(k.id); cb.dataset.karte = k.id;
+      cb.setAttribute("aria-label", k.id + " abfragen");
+      cb.addEventListener("change", function () { setzeAktiv(k.id, cb.checked); row.classList.toggle("aus", !cb.checked); deckZahl(); });
+      lab.appendChild(cb);
+      var b = el("button", "kartentext"); b.dataset.karte = k.id;
+      b.appendChild(el("span", "kf", k.frage));
+      b.appendChild(el("span", "grau klein", k.id + (L.istFehler(zustand.fortschritt, k.id) ? " · Fehler" : "")));
+      b.addEventListener("click", function () { zeigeVorschau(i, true); });
+      row.appendChild(lab); row.appendChild(b); liste.appendChild(row);
     });
-    $("k-nachfragen").hidden = n.length === 0;
+    window.scrollTo(0, neu ? 0 : deckSicht.scroll);
+  }
+  function alleSetzen(an) {
+    var d = zustand.decks[deckSicht.id]; if (!d) return;
+    d.karten.forEach(function (k) { if (an) delete zustand.einst.aus[k.id]; else zustand.einst.aus[k.id] = true; });
+    speichere(LS_E, zustand.einst);
+    deckSicht.scroll = window.scrollY;
+    zeigeDeck(deckSicht.id, false);
+  }
+
+  /* Eine Karte vollständig ansehen (Antwort, Bilder, Nachfragen), ohne Bewertung */
+  function zeigeVorschau(i, neu) {
+    var d = zustand.decks[deckSicht.id];
+    if (!d) return zeigeStart();
+    if (neu) { deckSicht.scroll = window.scrollY; try { history.pushState({ oc: "vorschau" }, ""); } catch (e) {} }
+    i = Math.max(0, Math.min(d.karten.length - 1, i));
+    deckSicht.pos = i;
+    var k = d.karten[i];
+    $("deckansicht").hidden = true; $("vorschau").hidden = false; window.scrollTo(0, 0);
+    $("v-zaehler").textContent = (i + 1) + " / " + d.karten.length;
+    $("btn-v-vor").disabled = i === 0; $("btn-v-nach").disabled = i === d.karten.length - 1;
+    $("v-aktiv").checked = istAktiv(k.id);
+    var box = $("v-inhalt"); box.innerHTML = "";
+    box.appendChild(el("p", "frage", k.frage));
+    if (k.typ === "konzept") {
+      var t = el("div", "antworttext");
+      String(k.antwort).split(/\n\n+/).forEach(function (abs) { t.appendChild(el("p", "", abs)); });
+      box.appendChild(t);
+    } else {
+      box.appendChild(el("p", "antwortname", k.name));
+      var ul = el("ul", "bedingungen");
+      (k.bedingungen || []).forEach(function (b) { ul.appendChild(el("li", "", b)); });
+      if (ul.childNodes.length) box.appendChild(ul);
+      var bb = el("div", "bilder"); bb.id = "v-bilder"; bb.title = "Tippen für Vollbild";
+      fuelleBilder(bb, deckSicht.id, k);
+      bb.addEventListener("click", function () { oeffneVollbild(bb); });
+      box.appendChild(bb);
+    }
+    var ex = el("div", "extra"); baueExtras(ex, k, true); box.appendChild(ex);
+    box.appendChild(el("p", "fuss grau", k.id));
+  }
+  function zurueckZumDeck() {
+    if (history.state && history.state.oc === "vorschau") history.back(); // popstate zeigt das Deck
+    else zeigeDeck(deckSicht.id, false);
   }
 
   function bewertung(feld, ok, knopf) {
@@ -417,8 +539,8 @@
 
   /* ---------- Vollbild ---------- */
   var vbFaktor = 1; // Zoom relativ zur Startgröße
-  function oeffneVollbild() {
-    var quelle = $("k-bilder").querySelectorAll("img");
+  function oeffneVollbild(behaelter) {
+    var quelle = (behaelter || $("k-bilder")).querySelectorAll("img");
     if (!quelle.length) return;
     var inhalt = $("vb-inhalt"); inhalt.innerHTML = "";
     var verfuegbar = Math.max(200, window.innerWidth - 24);
@@ -456,10 +578,23 @@
     $("btn-zurueck").addEventListener("click", zurUebersicht);
     $("btn-vorige").addEventListener("click", vorige);
     $("btn-ende").addEventListener("click", function () { zustand.sitzung = null; speichere(LS_S, null); zurUebersicht(); });
-    // Android-Zurück: erst Vollbild schließen, dann zur Übersicht
+    // Android-Zurück: erst Vollbild schließen, dann Vorschau -> Deck -> Übersicht
     window.addEventListener("popstate", function () {
       if (!$("vollbild").hidden) { $("vollbild").hidden = true; return; }
-      if (!$("lernen").hidden) zeigeStart();
+      if (!$("vorschau").hidden) { zeigeDeck(deckSicht.id, false); return; }
+      if (!$("deckansicht").hidden || !$("lernen").hidden) zeigeStart();
+    });
+    $("btn-deck-zurueck").addEventListener("click", function () {
+      if (history.state && history.state.oc === "deck") history.back(); else zeigeStart();
+    });
+    $("btn-alle-an").addEventListener("click", function () { alleSetzen(true); });
+    $("btn-alle-aus").addEventListener("click", function () { alleSetzen(false); });
+    $("btn-vorschau-zurueck").addEventListener("click", zurueckZumDeck);
+    $("btn-v-vor").addEventListener("click", function () { zeigeVorschau(deckSicht.pos - 1, false); });
+    $("btn-v-nach").addEventListener("click", function () { zeigeVorschau(deckSicht.pos + 1, false); });
+    $("v-aktiv").addEventListener("change", function () {
+      var d = zustand.decks[deckSicht.id]; if (!d) return;
+      setzeAktiv(d.karten[deckSicht.pos].id, $("v-aktiv").checked);
     });
     $("k-zeigen").addEventListener("click", zeigeAntwort);
     $("k-mech-zeigen").addEventListener("click", zeigeMechanismus);
@@ -481,7 +616,7 @@
       speichere(LS_F, {}); speichere(LS_S, null);
       meldung("Fortschritt zurückgesetzt."); zeigeStart();
     });
-    $("k-bilder").addEventListener("click", oeffneVollbild);
+    $("k-bilder").addEventListener("click", function () { oeffneVollbild($("k-bilder")); });
     $("vb-zu").addEventListener("click", schliesseVollbild);
     $("vb-groesser").addEventListener("click", function () { vbFaktor = Math.min(3, vbFaktor * 1.25); setzeVb(); });
     $("vb-kleiner").addEventListener("click", function () { vbFaktor = Math.max(0.5, vbFaktor / 1.25); setzeVb(); });

@@ -71,7 +71,9 @@ Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereic
 | `bedingungen` | Liste | nur `mechanismus`: Reaktionsbedingungen |
 | `bilder` | Liste | nur `mechanismus`: Zeilen des Mechanismus als SVG, in Reihenfolge |
 | `antwort` | Text | nur `konzept`: Antwort; Absätze durch Leerzeile getrennt |
-| `nachfragen` | Liste `{f, a}` | optional, höchstens 3 |
+| `nachfragen` | Liste `{f, a}` | optional, höchstens 5; die App zeigt die Fragen vor der Bewertung, die Antwort nach Tippen |
+| `varianten` | Liste Text | optional: Substratklassen (primär, sekundär, tertiär), Alternativen, Namen anderer Methoden. „Label: Text“ zeigt das Label fett |
+| `warum` | Liste Text | optional: Lösungsmittel und Reaktionsbedingungen erklärt, gleiche Schreibweise |
 
 ## Import, Aktualisieren, Entfernen
 
@@ -80,6 +82,7 @@ Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereic
 - **Eine Karten-ID gibt es nur in einem Deck.** Steht eine importierte Karte schon in einem anderen Deck, wandert sie in das neu importierte.
 - **Entfernen:** „Decks verwalten“ → „Entfernen“ löscht das Deck und seine Bilder vom Gerät. Der Fortschritt bleibt gespeichert und gilt wieder, wenn das Deck erneut importiert wird.
 - **Zurücksetzen** löscht nur den Lernfortschritt, nicht die Decks.
+- **Einzelne Karten aus- und einschalten:** in der Deck-Ansicht (Deck antippen). Gespeichert in `oc.einstellungen.v2` unter `aus` (`{kartenId: true}`); ausgeschaltete Karten kommen in keiner Sitzung vor.
 
 ## Decks erzeugen
 

@@ -3,32 +3,32 @@
   {
    "id": "mech-pruefungsauswahl",
    "datei": "Pruefungsfragen.zip",
-   "erstellt": "2026-12-07 07:01",
-   "hash": "8ba2b15b4ef3972f"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "c56401afe282efca"
   },
   {
    "id": "mech-wahrscheinlich",
    "datei": "Basis_Mechanismen.zip",
-   "erstellt": "2026-12-07 07:05",
-   "hash": "b93471dd78645e56"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "31e04251bff7aa33"
   },
   {
    "id": "mech-unwahrscheinlich",
    "datei": "Uebrige_Mechanismen.zip",
-   "erstellt": "2026-12-07 07:01",
-   "hash": "957ce34ac3b33a72"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "bb3c61cc796fa30c"
   },
   {
    "id": "grundlagen",
    "datei": "Grundlagen_1_Struktur_Saeuren_Basen.zip",
-   "erstellt": "2026-12-07 07:01",
-   "hash": "3c8f315806ba7008"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "9d9cbea6bf7a99d9"
   },
   {
    "id": "grundlagen-2",
    "datei": "Grundlagen_2_Reaktivitaet_Energie.zip",
-   "erstellt": "2026-12-07 07:01",
-   "hash": "d34b3c0b12958e7e"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "e452381d057e09a0"
   },
   {
    "id": "grundlagen-3",
@@ -39,8 +39,8 @@
   {
    "id": "grundlagen-4",
    "datei": "Grundlagen_4_Reaktionstypen.zip",
-   "erstellt": "2026-12-07 07:01",
-   "hash": "78363ec8b7e4af6a"
+   "erstellt": "2026-12-07 10:08",
+   "hash": "2f611b8327e771cf"
   }
  ]
 }

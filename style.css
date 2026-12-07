@@ -81,11 +81,19 @@ summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "▸"; color: var(--grau); width: 1.2em; flex: none; }
 details[open] > summary::before { content: "▾"; }
-/* Bewertung des Mechanismus bleibt am unteren Rand sichtbar, auch bei langen Bildfolgen */
-#b-mech { position: sticky; bottom: 0; background: var(--weiss); margin: 10px -14px 22px; padding: 10px 14px; padding-bottom: max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hellgrau); z-index: 2; }
-.nachfrage { margin: 10px 0 14px; }
-.nachfrage .f { font-weight: 600; margin: 0 0 4px; }
-.nachfrage .a { margin: 0; }
+/* Bewertung bleibt am unteren Rand sichtbar, auch bei langen Bildfolgen und Nachfragen */
+.bewertung.unten { position: sticky; bottom: 0; background: var(--weiss); margin: 10px -14px 22px; padding: 10px 14px; padding-bottom: max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hellgrau); z-index: 2; }
+
+/* Varianten, Bedingungen, Nachfragen */
+.extra { margin-top: 10px; }
+.abschnitt { border-top: 1px solid var(--hellgrau); padding-top: 4px; margin-bottom: 8px; }
+.extra .abschnitt:first-child { border-top: none; }
+.abschnitt h3 { font-size: 0.95rem; font-weight: 600; color: var(--grau); margin: 10px 0 6px; }
+.abschnitt p { margin: 0 0 9px; font-size: 1rem; }
+details.nachfrage { border-top: none; margin: 0 0 4px; padding: 0; }
+details.nachfrage > summary { font-weight: 600; align-items: flex-start; min-height: 40px; padding: 6px 0; }
+details.nachfrage > summary::before { line-height: 1.45; }
+details.nachfrage .a { margin: 0 0 12px 1.2em; }
 .fuss { font-size: 0.85rem; margin-top: 26px; }
 
 /* Vollbild */
@@ -101,3 +109,22 @@ details[open] > summary::before { content: "▾"; }
 .stapel .entfernen { margin: 0 0 0 10px; min-height: 44px; padding: 8px 12px; }
 #verwaltung { margin-top: 6px; }
 #leer p { font-size: 1.05rem; }
+
+/* Deckliste auf der Startseite: Haken links, Rest öffnet das Deck */
+.stapel label.wahl { flex: none; width: 46px; padding: 12px 0; }
+.deckoeffnen { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: none; border-radius: 0; background: none; padding: 12px 0; min-height: 52px; text-align: left; }
+.deckoeffnen:active { background: var(--flaeche); }
+
+/* Deck-Ansicht */
+#deck-titel { margin-bottom: 4px; }
+.knopfreihe { display: flex; flex-wrap: wrap; margin: 8px 0 4px; }
+.kartenzeile { display: flex; align-items: flex-start; border-bottom: 1px solid var(--hellgrau); }
+.kartenzeile label.wahl { flex: none; width: 44px; padding: 14px 0; cursor: pointer; display: flex; }
+.kartenzeile input { width: 22px; height: 22px; accent-color: #111; }
+.kartentext { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: none; border-radius: 0; background: none; padding: 11px 0; min-height: 48px; text-align: left; font-size: 1rem; }
+.kartentext:active { background: var(--flaeche); }
+.kartenzeile.aus .kf { color: var(--grau); }
+#vorschau .schalter { margin-top: 0; }
+#btn-v-vor, #btn-v-nach { min-width: 44px; justify-content: center; margin: 0; }
+#btn-v-vor:disabled, #btn-v-nach:disabled { opacity: 0.35; }
+#v-zaehler { font-variant-numeric: tabular-nums; }

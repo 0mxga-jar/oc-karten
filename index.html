@@ -94,24 +94,23 @@
       <div id="k-mech" hidden>
         <ul id="k-bed" class="bedingungen"></ul>
         <div id="k-bilder" class="bilder" title="Tippen für Vollbild"></div>
-        <div class="bewertung" id="b-mech">
-          <button class="bew falsch" data-feld="mech" data-ok="0">Mechanismus falsch</button>
-          <button class="bew richtig" data-feld="mech" data-ok="1">Mechanismus richtig</button>
-        </div>
       </div>
 
       <div id="k-antwort" hidden>
         <div id="k-antwort-text" class="antworttext"></div>
-        <div class="bewertung" id="b-konzept">
-          <button class="bew falsch" data-feld="konzept" data-ok="0">Falsch</button>
-          <button class="bew richtig" data-feld="konzept" data-ok="1">Richtig</button>
-        </div>
       </div>
 
-      <details id="k-nachfragen" hidden>
-        <summary>Typische Nachfragen</summary>
-        <div id="k-nachfragen-liste"></div>
-      </details>
+      <!-- Varianten, Bedingungen und Nachfragen stehen vor der Bewertung -->
+      <div id="k-extra" class="extra" hidden></div>
+
+      <div class="bewertung unten" id="b-mech" hidden>
+        <button class="bew falsch" data-feld="mech" data-ok="0">Mechanismus falsch</button>
+        <button class="bew richtig" data-feld="mech" data-ok="1">Mechanismus richtig</button>
+      </div>
+      <div class="bewertung unten" id="b-konzept" hidden>
+        <button class="bew falsch" data-feld="konzept" data-ok="0">Falsch</button>
+        <button class="bew richtig" data-feld="konzept" data-ok="1">Richtig</button>
+      </div>
 
       <p id="k-fuss" class="fuss grau"></p>
     </article>
@@ -121,6 +120,35 @@
       <p class="grau" id="ende-info"></p>
       <button class="gross primaer" id="btn-ende">Zur Übersicht</button>
     </div>
+  </section>
+
+  <!-- Deck-Ansicht: alle Karten eines Decks, einzeln an/aus -->
+  <section id="deckansicht" class="ansicht" hidden>
+    <header class="leiste">
+      <button class="leise" id="btn-deck-zurueck">Übersicht</button>
+      <span id="deck-zahl" class="grau"></span>
+    </header>
+    <h1 id="deck-titel"></h1>
+    <p class="grau klein" id="deck-hinweis">Haken: Karte wird abgefragt. Text antippen: Karte ansehen.</p>
+    <div class="knopfreihe">
+      <button class="leise" id="btn-alle-an">Alle an</button>
+      <button class="leise" id="btn-alle-aus">Alle aus</button>
+    </div>
+    <div id="kartenliste"></div>
+  </section>
+
+  <!-- Vorschau einer einzelnen Karte (ohne Bewertung) -->
+  <section id="vorschau" class="ansicht" hidden>
+    <header class="leiste">
+      <button class="leise" id="btn-vorschau-zurueck">‹ Deck</button>
+      <span class="rechts">
+        <button class="leise" id="btn-v-vor" aria-label="Vorige Karte">‹</button>
+        <span id="v-zaehler" class="grau"></span>
+        <button class="leise" id="btn-v-nach" aria-label="Nächste Karte">›</button>
+      </span>
+    </header>
+    <label class="schalter"><input type="checkbox" id="v-aktiv"> <span>Diese Karte abfragen</span></label>
+    <div id="v-inhalt"></div>
   </section>
 
   <!-- Vollbild -->
