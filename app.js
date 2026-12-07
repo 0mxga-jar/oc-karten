@@ -155,8 +155,15 @@
   }
 
   /* ---------- Mitgelieferte Decks ---------- */
+  /* Nach einer Änderung der Decks im Hintergrund nur die gerade sichtbare Ansicht auffrischen.
+     Eine laufende Sitzung oder Vorschau bleibt offen (die Karten werden ohnehin über die ID nachgeschlagen). */
+  function frischeAuf() {
+    if (!$("start").hidden) zeigeStart();
+    else if (!$("deckansicht").hidden) { deckSicht.scroll = window.scrollY; zeigeDeck(deckSicht.id, false); }
+  }
+
   function ladeMitgelieferte() {
-    zustand.laedt = true; zeigeStart();
+    zustand.laedt = true; frischeAuf();
     return fetch("decks/index.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -184,7 +191,7 @@
       });
     }).catch(function () {
       if (!Object.keys(zustand.decks).length) meldung("Keine Karten geladen: Beim ersten Start braucht die App eine Internetverbindung.");
-    }).then(function () { zustand.laedt = false; zeigeStart(); });
+    }).then(function () { zustand.laedt = false; frischeAuf(); });
   }
 
   function stelleWiederHer() {
@@ -274,7 +281,7 @@
       });
     }
     var s = zustand.sitzung;
-    if (s && s.ids && s.pos < s.ids.length && s.ids.slice(s.pos).some(function (id) { return !!karteNachId(id); })) {
+    if (s && s.ids && s.pos < s.ids.length && s.ids.slice(s.pos).some(function (id) { return !!karteNachId(id) && istAktiv(id); })) {
       $("fortsetzen").hidden = false;
       $("btn-fortsetzen").textContent = "Fortsetzen (" + (s.pos + 1) + " / " + s.ids.length + ")";
     } else $("fortsetzen").hidden = true;
@@ -308,8 +315,8 @@
     $("start").hidden = true; $("lernen").hidden = false; window.scrollTo(0, 0);
     var s = zustand.sitzung;
     if (!s.verlauf) s.verlauf = [];
-    // Karten überspringen, die es nicht mehr gibt (Deck entfernt oder ersetzt)
-    while (s.pos < s.ids.length && !karteNachId(s.ids[s.pos])) s.pos++;
+    // Karten überspringen, die es nicht mehr gibt (Deck entfernt oder ersetzt) oder die inzwischen ausgeschaltet sind
+    while (s.pos < s.ids.length && (!karteNachId(s.ids[s.pos]) || !istAktiv(s.ids[s.pos]))) s.pos++;
     if (s.pos >= s.ids.length) return zeigeEnde();
     var k = aktuelle().karte;
     $("karte").hidden = false; $("ende").hidden = true;
@@ -326,6 +333,7 @@
   }
 
   function zeigeAntwort() {
+    if (!aktuelle()) return zeigeKarte();
     var k = aktuelle().karte;
     $("k-zeigen").hidden = true;
     if (k.typ === "konzept") {
@@ -343,7 +351,9 @@
   }
 
   function zeigeMechanismus() {
-    var a = aktuelle(), k = a.karte;
+    var a = aktuelle();
+    if (!a) return zeigeKarte();
+    var k = a.karte;
     $("k-mech-zeigen").hidden = true;
     var ul = $("k-bed"); ul.innerHTML = "";
     (k.bedingungen || []).forEach(function (b) { ul.appendChild(el("li", "", b)); });
@@ -494,6 +504,7 @@
   }
 
   function bewertung(feld, ok, knopf) {
+    if (zustand.schritt === "weiter") return; // zweiter Tipp, während schon zur nächsten Karte gewechselt wird
     var s = zustand.sitzung;
     var id = s.ids[s.pos];
     zustand.fortschritt = L.bewerte(zustand.fortschritt, id, feld, ok);
@@ -503,12 +514,13 @@
       b.classList.toggle("gewaehlt", b === knopf); b.classList.toggle("abgeblendet", b !== knopf);
     });
     if (feld === "name") {
-      $("k-mech-zeigen").hidden = false;
-      zustand.schritt = "name-bewertet";
+      // Namensbewertung nachträglich geändert, während der Mechanismus schon offen ist: nichts weiter einblenden
+      if ($("k-mech").hidden) { $("k-mech-zeigen").hidden = false; zustand.schritt = "name-bewertet"; }
     } else {
       // Mechanismus oder Konzept bewertet -> nächste Karte
       if (s.aktuell) { s.verlauf.push(s.aktuell); if (s.verlauf.length > VERLAUF_MAX) s.verlauf.shift(); }
       s.pos++; speichere(LS_S, s);
+      zustand.schritt = "weiter";
       setTimeout(zeigeKarte, 180);
     }
   }
