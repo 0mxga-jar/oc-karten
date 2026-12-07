@@ -7,16 +7,22 @@
    "hash": "c56401afe282efca"
   },
   {
+   "id": "regio",
+   "datei": "Regiochemie.zip",
+   "erstellt": "2026-12-07 10:23",
+   "hash": "700229bbb68175ce"
+  },
+  {
    "id": "mech-wahrscheinlich",
    "datei": "Basis_Mechanismen.zip",
-   "erstellt": "2026-12-07 10:08",
-   "hash": "31e04251bff7aa33"
+   "erstellt": "2026-12-07 10:23",
+   "hash": "ee7491f2855b5d45"
   },
   {
    "id": "mech-unwahrscheinlich",
    "datei": "Uebrige_Mechanismen.zip",
-   "erstellt": "2026-12-07 10:08",
-   "hash": "bb3c61cc796fa30c"
+   "erstellt": "2026-12-07 10:23",
+   "hash": "546661af44ed18b4"
   },
   {
    "id": "grundlagen",
@@ -39,8 +45,8 @@
   {
    "id": "grundlagen-4",
    "datei": "Grundlagen_4_Reaktionstypen.zip",
-   "erstellt": "2026-12-07 10:08",
-   "hash": "2f611b8327e771cf"
+   "erstellt": "2026-12-07 10:23",
+   "hash": "4fc5e0e9ed3df8f2"
   }
  ]
 }
