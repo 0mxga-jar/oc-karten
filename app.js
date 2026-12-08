@@ -324,6 +324,11 @@
     $("k-frage").textContent = k.frage;
     $("k-zeigen").hidden = false;
     ["k-name", "k-mech-zeigen", "k-mech", "k-antwort", "k-extra", "b-mech", "b-konzept"].forEach(function (i) { $(i).hidden = true; });
+    // Beschriftung des zweiten Schritts: „Mechanismus“ oder z. B. „Struktur“ (Feld bildname)
+    var bl = k.bildname || "Mechanismus";
+    $("k-mech-zeigen").textContent = bl;
+    $("b-mech").querySelector(".falsch").textContent = bl + " falsch";
+    $("b-mech").querySelector(".richtig").textContent = bl + " richtig";
     Array.prototype.forEach.call(document.querySelectorAll(".bew"), function (b) { b.classList.remove("gewaehlt", "abgeblendet"); });
     $("k-fuss").textContent = k.id;
     // Stand dieser Karte vor der Bewertung merken (für „Vorige“)

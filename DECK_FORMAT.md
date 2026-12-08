@@ -73,6 +73,7 @@ Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereic
 | `antwort` | Text | nur `konzept`: Antwort; Absätze durch Leerzeile getrennt |
 | `nachfragen` | Liste `{f, a}` | optional, höchstens 5; die App zeigt die Fragen vor der Bewertung, die Antwort nach Tippen |
 | `varianten` | Liste Text | optional: Substratklassen (primär, sekundär, tertiär), Alternativen, Namen anderer Methoden. „Label: Text“ zeigt das Label fett |
+| `bildname` | Text | optional, nur `mechanismus`: Beschriftung des zweiten Schritts statt „Mechanismus“ (z. B. „Struktur“) |
 | `warum` | Liste Text | optional: Lösungsmittel und Reaktionsbedingungen erklärt, gleiche Schreibweise |
 
 ## Import, Aktualisieren, Entfernen

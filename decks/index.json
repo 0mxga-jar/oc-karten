@@ -9,14 +9,14 @@
   {
    "id": "regio",
    "datei": "Regiochemie.zip",
-   "erstellt": "2026-12-07 11:24:19",
-   "hash": "703760d8e5682456"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "275772613faafab3"
   },
   {
    "id": "mech-wahrscheinlich",
    "datei": "Basis_Mechanismen.zip",
-   "erstellt": "2026-12-07 11:24:19",
-   "hash": "790d9bb6e7f55707"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "903762182f951493"
   },
   {
    "id": "mech-unwahrscheinlich",
@@ -31,34 +31,52 @@
    "hash": "60bca0f484307a77"
   },
   {
+   "id": "grundlagen-begriffe",
+   "datei": "Grundlagen_0_Begriffe.zip",
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "e53246b6951d8ca3"
+  },
+  {
    "id": "grundlagen",
    "datei": "Grundlagen_1_Struktur_Saeuren_Basen.zip",
-   "erstellt": "2026-12-07 10:08",
-   "hash": "9d9cbea6bf7a99d9"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "e4c3344f47e95228"
   },
   {
    "id": "grundlagen-2",
    "datei": "Grundlagen_2_Reaktivitaet_Energie.zip",
-   "erstellt": "2026-12-07 10:08",
-   "hash": "e452381d057e09a0"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "691885e1f83568ef"
+  },
+  {
+   "id": "grundlagen-kinetik",
+   "datei": "Grundlagen_Kinetik.zip",
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "8e6cbc0cda90972b"
   },
   {
    "id": "grundlagen-3",
    "datei": "Grundlagen_3_Stereochemie.zip",
-   "erstellt": "2026-12-04 15:05",
-   "hash": "e74757b45e4c59a1"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "5b81a3fbb0ccfd0f"
   },
   {
    "id": "grundlagen-4",
    "datei": "Grundlagen_4_Reaktionstypen.zip",
-   "erstellt": "2026-12-07 10:23",
-   "hash": "4fc5e0e9ed3df8f2"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "da7bf916df6a0c3a"
   },
   {
    "id": "grundlagen-5",
    "datei": "Grundlagen_5_Biochemie.zip",
-   "erstellt": "2026-12-08 12:05:35",
-   "hash": "0e98068a7612155b"
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "f3e831fd51987352"
+  },
+  {
+   "id": "aminosaeuren",
+   "datei": "Grundlagen_Aminosaeuren.zip",
+   "erstellt": "2026-12-08 12:27:08",
+   "hash": "79b344238b9038b3"
   }
  ]
 }
