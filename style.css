@@ -129,3 +129,16 @@ details.nachfrage .a { margin: 0 0 12px 1.2em; }
 #btn-v-vor, #btn-v-nach { min-width: 44px; justify-content: center; margin: 0; }
 #btn-v-vor:disabled, #btn-v-nach:disabled { opacity: 0.35; }
 #v-zaehler { font-variant-numeric: tabular-nums; }
+
+/* Untertitel (Umwandlung) auf Mechanismus-Karten */
+.unterzeile { color: var(--grau); margin: -16px 0 22px; font-size: 1rem; }
+.frage + .unterzeile { margin-top: -16px; }
+/* Überschriften über den Zeichnungen, wenn eine Karte mehrere Mechanismen zeigt */
+.bilder h4.bildtitel { font-size: 0.95rem; font-weight: 600; margin: 14px 8px 4px; }
+.bilder h4.bildtitel:first-child { margin-top: 4px; }
+/* Deck-Liste: Gruppenköpfe und Suche */
+.gruppenkopf { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--grau);
+  margin: 22px 0 2px; padding-bottom: 4px; border-bottom: 1px solid var(--hellgrau); }
+.gruppenkopf:first-child { margin-top: 6px; }
+#deck-suche { flex: 1; min-width: 140px; font: inherit; padding: 8px 10px; border: 1px solid var(--hellgrau); border-radius: 8px; }
+.kartentext .ku { color: var(--grau); font-size: 0.9rem; }

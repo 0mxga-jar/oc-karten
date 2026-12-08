@@ -26,6 +26,16 @@
     zustand.einst = { bereich: "mechanismen", decks: {}, modus: "alle", mischen: true };
   }
   if (!zustand.einst.aus) zustand.einst.aus = {}; // einzeln ausgeschaltete Karten
+  // Neuordnung der Decks (Dez. 2026), einmalig: im Bereich Mechanismen nur die Prüfungsfragen vorauswählen
+  // und eine laufende Sitzung verwerfen (Fortschritt bleibt erhalten)
+  if ((zustand.einst.version || 0) < 3) {
+    var MECH_STANDARD = { "mech-pruefungsauswahl": true, "mech-wahrscheinlich": false, "regio": false,
+                          "mech-unwahrscheinlich": false, "biochemie-mech": false };
+    Object.keys(MECH_STANDARD).forEach(function (id) { zustand.einst.decks[id] = MECH_STANDARD[id]; });
+    zustand.einst.version = 3;
+    zustand.sitzung = null;
+    try { localStorage.setItem(LS_E, JSON.stringify(zustand.einst)); localStorage.removeItem(LS_S); } catch (e) {}
+  }
   var deckSicht = { id: null, pos: 0, scroll: 0 };
 
   function $(id) { return document.getElementById(id); }
@@ -322,6 +332,9 @@
     $("karte").hidden = false; $("ende").hidden = true;
     $("zaehler").textContent = (s.pos + 1) + " / " + s.ids.length;
     $("k-frage").textContent = k.frage;
+    $("k-unter").textContent = k.unterzeile || "";
+    $("k-unter").hidden = !k.unterzeile;
+    $("k-zeigen").textContent = k.direkt ? "Tippen für Mechanismus" : "Tippen für Antwort";
     $("k-zeigen").hidden = false;
     ["k-name", "k-mech-zeigen", "k-mech", "k-antwort", "k-extra", "b-mech", "b-konzept"].forEach(function (i) { $(i).hidden = true; });
     // Beschriftung des zweiten Schritts: „Mechanismus“ oder z. B. „Struktur“ (Feld bildname)
@@ -348,6 +361,9 @@
       baueExtras($("k-extra"), k, false);
       $("b-konzept").hidden = false;
       zustand.schritt = "antwort";
+    } else if (k.direkt) {
+      // Mechanismus-Karten: vorne steht schon der Name, also gleich den Mechanismus zeigen
+      zeigeMechanismus();
     } else {
       $("k-name-text").textContent = k.name;
       $("k-name").hidden = false;
@@ -375,7 +391,17 @@
     box.innerHTML = "";
     // Hinweis, wenn die Zeichnung ein anderes Beispiel zeigt als die Frage
     if (k.bildhinweis) box.appendChild(el("p", "bildinfo", k.bildhinweis));
-    (k.bilder || []).forEach(function (p) {
+    // Mehrere Mechanismen auf einer Karte: je Gruppe eine Überschrift („Schritt 1: …“, „Alternative: …“)
+    var gruppen = k.bildgruppen && k.bildgruppen.length ? k.bildgruppen : [{ titel: "", bilder: k.bilder || [] }];
+    var mitTitel = gruppen.length > 1 || (k.bildgruppen && k.typ === "mechanismus" && !k.direkt);
+    gruppen.forEach(function (g) {
+      if (mitTitel && g.titel) box.appendChild(el("h4", "bildtitel", g.titel));
+      (g.bilder || []).forEach(function (p) { bildRein(box, deckId, k, p); });
+    });
+    if (!box.querySelector("img")) box.appendChild(el("p", "grau", "Kein Bild vorhanden."));
+    else box.appendChild(el("p", "bildhinweis", "Tippen für Vollbild"));
+  }
+  function bildRein(box, deckId, k, p) {
       var url = zustand.bildUrls[deckId + "|" + p];
       if (!url) return;
       var img = document.createElement("img");
@@ -387,9 +413,6 @@
       };
       img.src = url;
       box.appendChild(img);
-    });
-    if (!box.querySelector("img")) box.appendChild(el("p", "grau", "Kein Bild vorhanden."));
-    else box.appendChild(el("p", "bildhinweis", "Tippen für Vollbild"));
   }
 
   /* „Label: Text“ -> Label fett */
@@ -450,8 +473,11 @@
     $("deck-titel").textContent = d.name;
     deckZahl();
     var liste = $("kartenliste"); liste.innerHTML = "";
+    var letzte = null;
     d.karten.forEach(function (k, i) {
+      if (k.gruppe && k.gruppe !== letzte) { liste.appendChild(el("h2", "gruppenkopf", k.gruppe)); letzte = k.gruppe; }
       var row = el("div", "kartenzeile");
+      row.dataset.suche = [k.frage, k.unterzeile, k.name, k.id].join(" ").toLowerCase();
       row.classList.toggle("aus", !istAktiv(k.id));
       var lab = el("label", "wahl");
       var cb = el("input"); cb.type = "checkbox"; cb.checked = istAktiv(k.id); cb.dataset.karte = k.id;
@@ -460,11 +486,29 @@
       lab.appendChild(cb);
       var b = el("button", "kartentext"); b.dataset.karte = k.id;
       b.appendChild(el("span", "kf", k.frage));
+      if (k.unterzeile) b.appendChild(el("span", "ku", k.unterzeile));
       b.appendChild(el("span", "grau klein", k.id + (L.istFehler(zustand.fortschritt, k.id) ? " · Fehler" : "")));
       b.addEventListener("click", function () { zeigeVorschau(i, true); });
       row.appendChild(lab); row.appendChild(b); liste.appendChild(row);
     });
+    if (neu) $("deck-suche").value = "";
+    filtereDeck();
     window.scrollTo(0, neu ? 0 : deckSicht.scroll);
+  }
+  /* Suche in der Deck-Liste: Zeilen und leere Gruppenköpfe ausblenden */
+  function filtereDeck() {
+    var q = $("deck-suche").value.trim().toLowerCase();
+    var kopf = null, kopfSichtbar = false, treffer = 0;
+    Array.prototype.forEach.call($("kartenliste").children, function (n) {
+      if (n.classList.contains("gruppenkopf")) {
+        if (kopf) kopf.hidden = !kopfSichtbar;
+        kopf = n; kopfSichtbar = false; return;
+      }
+      var an = !q || n.dataset.suche.indexOf(q) >= 0;
+      n.hidden = !an; if (an) { kopfSichtbar = true; treffer++; }
+    });
+    if (kopf) kopf.hidden = !kopfSichtbar;
+    $("deck-leer").hidden = treffer > 0;
   }
   function alleSetzen(an) {
     var d = zustand.decks[deckSicht.id]; if (!d) return;
@@ -488,12 +532,13 @@
     $("v-aktiv").checked = istAktiv(k.id);
     var box = $("v-inhalt"); box.innerHTML = "";
     box.appendChild(el("p", "frage", k.frage));
+    if (k.unterzeile) box.appendChild(el("p", "unterzeile", k.unterzeile));
     if (k.typ === "konzept") {
       var t = el("div", "antworttext");
       String(k.antwort).split(/\n\n+/).forEach(function (abs) { t.appendChild(el("p", "", abs)); });
       box.appendChild(t);
     } else {
-      box.appendChild(el("p", "antwortname", k.name));
+      if (!k.direkt) box.appendChild(el("p", "antwortname", k.name));
       var ul = el("ul", "bedingungen");
       (k.bedingungen || []).forEach(function (b) { ul.appendChild(el("li", "", b)); });
       if (ul.childNodes.length) box.appendChild(ul);
@@ -515,6 +560,8 @@
     var s = zustand.sitzung;
     var id = s.ids[s.pos];
     zustand.fortschritt = L.bewerte(zustand.fortschritt, id, feld, ok);
+    var ak = aktuelle();
+    if (ak && ak.karte.direkt && zustand.fortschritt[id].name !== undefined) delete zustand.fortschritt[id].name; // früher noch mit Namensschritt
     speichere(LS_F, zustand.fortschritt);
     var gruppe = knopf.parentNode;
     Array.prototype.forEach.call(gruppe.querySelectorAll(".bew"), function (b) {
@@ -607,6 +654,7 @@
       if (history.state && history.state.oc === "deck") history.back(); else zeigeStart();
     });
     $("btn-alle-an").addEventListener("click", function () { alleSetzen(true); });
+    $("deck-suche").addEventListener("input", filtereDeck);
     $("btn-alle-aus").addEventListener("click", function () { alleSetzen(false); });
     $("btn-vorschau-zurueck").addEventListener("click", zurueckZumDeck);
     $("btn-v-vor").addEventListener("click", function () { zeigeVorschau(deckSicht.pos - 1, false); });

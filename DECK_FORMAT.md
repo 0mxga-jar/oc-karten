@@ -75,6 +75,10 @@ Fehlt der Kopf, leitet die App `id` und `name` aus dem Dateinamen ab; der Bereic
 | `varianten` | Liste Text | optional: Substratklassen (primär, sekundär, tertiär), Alternativen, Namen anderer Methoden. „Label: Text“ zeigt das Label fett |
 | `bildname` | Text | optional, nur `mechanismus`: Beschriftung des zweiten Schritts statt „Mechanismus“ (z. B. „Struktur“) |
 | `bildhinweis` | Text | optional, nur `mechanismus`: kurzer Satz über den Bildern, wenn die Zeichnung ein anderes Beispiel zeigt als die Frage |
+| `direkt` | true | optional, nur `mechanismus`: Die Vorderseite ist schon der Name; ein Tippen zeigt gleich Mechanismus und Bewertung (kein Namensschritt) |
+| `unterzeile` | Text | optional: zweite Zeile unter der Frage, z. B. die Umwandlung „prim. Alkohol → Aldehyd“ |
+| `gruppe` | Text | optional: Gruppe in der Deck-Liste (Thema, Kapitel). Hat ein Deck Gruppen, behält die App die Reihenfolge der Datei; sonst sortiert sie nach ID |
+| `bildgruppen` | Liste von `{titel, bilder}` | optional, nur `mechanismus`: Bilder mit Überschrift („Schritt 1: Nitrierung“, „Alternative: Glycolspaltung“). `bilder` bleibt die vollständige Liste |
 | `warum` | Liste Text | optional: Lösungsmittel und Reaktionsbedingungen erklärt, gleiche Schreibweise |
 
 ## Import, Aktualisieren, Entfernen

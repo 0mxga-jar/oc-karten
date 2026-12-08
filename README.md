@@ -16,3 +16,9 @@ Kleine Lern-App (PWA) zum Üben von Reaktionsmechanismen. Statisches HTML/CSS/JS
 - „Decks verwalten“ → „Entfernen“ löscht ein Deck vom Gerät; mitgelieferte Decks bleiben dann entfernt, bis man „Mitgelieferte Decks wiederherstellen“ wählt.
 
 **Dateien:** `index.html`, `style.css`, `app.js` (Oberfläche), `logic.js` (Logik), `sw.js` (Offline), `manifest.webmanifest`, `icons/`, `decks/` (mitgelieferte Decks, erzeugt im privaten Repo mit `tools/build_deck.py`).
+
+## Stand Dezember 2026
+
+Bereich Mechanismen: „Prüfungsfragen“ (Standard, nach Themen gruppiert), „Mechanismen“ (vorne nur der Name, nach Kapiteln, mit Suche),
+„Regio- und Stereochemie“, „Weitere Mechanismen“, „Biochemie-Mechanismen“. Beim ersten Start dieser Version wird die Deckauswahl im
+Bereich Mechanismen einmalig auf „nur Prüfungsfragen“ gesetzt (`einst.version = 3`); der Fortschritt bleibt.

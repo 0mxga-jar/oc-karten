@@ -54,7 +54,9 @@
       reihenfolge: typeof kopf.reihenfolge === "number" ? kopf.reihenfolge : 99,
       standard: kopf.standard !== false,
       erstellt: roh.erstellt || "",
-      karten: roh.karten.slice().sort(function (a, b) { return vergleicheId(a.id, b.id); })
+      // Decks mit Gruppen (Themen, Kapitel) behalten ihre Reihenfolge, sonst nach ID sortieren
+      karten: roh.karten.some(function (k) { return k.gruppe; }) ? roh.karten.slice()
+        : roh.karten.slice().sort(function (a, b) { return vergleicheId(a.id, b.id); })
     };
   }
 

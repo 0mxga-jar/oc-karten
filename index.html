@@ -78,6 +78,7 @@
 
     <article id="karte">
       <p id="k-frage" class="frage"></p>
+      <p id="k-unter" class="unterzeile" hidden></p>
 
       <button id="k-zeigen" class="tippflaeche">Tippen für Antwort</button>
 
@@ -133,8 +134,10 @@
     <div class="knopfreihe">
       <button class="leise" id="btn-alle-an">Alle an</button>
       <button class="leise" id="btn-alle-aus">Alle aus</button>
+      <input id="deck-suche" type="search" placeholder="Suchen" aria-label="Karten durchsuchen" autocomplete="off">
     </div>
     <div id="kartenliste"></div>
+    <p id="deck-leer" class="grau" hidden>Keine Treffer.</p>
   </section>
 
   <!-- Vorschau einer einzelnen Karte (ohne Bewertung) -->

@@ -3,79 +3,79 @@
   {
    "id": "mech-pruefungsauswahl",
    "datei": "Pruefungsfragen.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "baaf2324340b9525"
-  },
-  {
-   "id": "regio",
-   "datei": "Regiochemie.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "15b123acd459165f"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "951d5ce73a2ff79b"
   },
   {
    "id": "mech-wahrscheinlich",
    "datei": "Basis_Mechanismen.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "1f0f5c7de6072030"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "b77ea67c66388793"
+  },
+  {
+   "id": "regio",
+   "datei": "Regiochemie.zip",
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "3896878aa5283769"
   },
   {
    "id": "mech-unwahrscheinlich",
    "datei": "Uebrige_Mechanismen.zip",
-   "erstellt": "2026-12-07 10:23",
-   "hash": "546661af44ed18b4"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "758ebdc6e5a6963b"
   },
   {
    "id": "biochemie-mech",
    "datei": "Biochemie_Mechanismen.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "3715aafb230253c0"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "b0a25a016fea0755"
   },
   {
    "id": "grundlagen-begriffe",
    "datei": "Grundlagen_0_Begriffe.zip",
-   "erstellt": "2026-12-08 12:42:51",
+   "erstellt": "2026-12-08 20:16:31",
    "hash": "bee631e14a3c10f2"
   },
   {
    "id": "grundlagen",
    "datei": "Grundlagen_1_Struktur_Saeuren_Basen.zip",
-   "erstellt": "2026-12-08 12:27:08",
+   "erstellt": "2026-12-08 20:16:31",
    "hash": "e4c3344f47e95228"
   },
   {
    "id": "grundlagen-2",
    "datei": "Grundlagen_2_Reaktivitaet_Energie.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "09da90db7219f99e"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "136329fd9a4a1bfd"
   },
   {
    "id": "grundlagen-kinetik",
    "datei": "Grundlagen_Kinetik.zip",
-   "erstellt": "2026-12-08 12:42:51",
+   "erstellt": "2026-12-08 20:16:31",
    "hash": "80f98525265cf307"
   },
   {
    "id": "grundlagen-3",
    "datei": "Grundlagen_3_Stereochemie.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "5b81a3fbb0ccfd0f"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "237d6b2fef23d34f"
   },
   {
    "id": "grundlagen-4",
    "datei": "Grundlagen_4_Reaktionstypen.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "da7bf916df6a0c3a"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "3f436b36e10e7697"
   },
   {
    "id": "grundlagen-5",
    "datei": "Grundlagen_5_Biochemie.zip",
-   "erstellt": "2026-12-08 12:42:51",
-   "hash": "af990bafb9829a57"
+   "erstellt": "2026-12-08 20:16:31",
+   "hash": "5b702639e36df0d0"
   },
   {
    "id": "aminosaeuren",
    "datei": "Grundlagen_Aminosaeuren.zip",
-   "erstellt": "2026-12-08 12:42:51",
+   "erstellt": "2026-12-08 20:16:31",
    "hash": "6456083bcf41b82f"
   }
  ]

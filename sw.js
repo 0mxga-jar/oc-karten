@@ -1,6 +1,6 @@
 /* Service Worker: App-Hülle offline. Die mitgelieferten Decks (decks/*.zip, decks/index.json) lädt die App beim Start
    aus dem Netz und speichert sie in IndexedDB; offline arbeitet sie mit dem gespeicherten Stand. */
-var VERSION = "oc-karten-v8";
+var VERSION = "oc-karten-v9";
 var HUELLE = ["./", "index.html", "style.css", "logic.js", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", function (e) {
