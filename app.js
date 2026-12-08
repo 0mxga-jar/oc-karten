@@ -373,6 +373,8 @@
   /* Mechanismus-Bilder einer Karte in einen Behälter setzen */
   function fuelleBilder(box, deckId, k) {
     box.innerHTML = "";
+    // Hinweis, wenn die Zeichnung ein anderes Beispiel zeigt als die Frage
+    if (k.bildhinweis) box.appendChild(el("p", "bildinfo", k.bildhinweis));
     (k.bilder || []).forEach(function (p) {
       var url = zustand.bildUrls[deckId + "|" + p];
       if (!url) return;

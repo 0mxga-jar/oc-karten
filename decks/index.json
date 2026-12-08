@@ -3,20 +3,20 @@
   {
    "id": "mech-pruefungsauswahl",
    "datei": "Pruefungsfragen.zip",
-   "erstellt": "2026-12-07 11:24:19",
-   "hash": "318d9d2331b1a9ae"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "baaf2324340b9525"
   },
   {
    "id": "regio",
    "datei": "Regiochemie.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "275772613faafab3"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "15b123acd459165f"
   },
   {
    "id": "mech-wahrscheinlich",
    "datei": "Basis_Mechanismen.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "903762182f951493"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "1f0f5c7de6072030"
   },
   {
    "id": "mech-unwahrscheinlich",
@@ -27,14 +27,14 @@
   {
    "id": "biochemie-mech",
    "datei": "Biochemie_Mechanismen.zip",
-   "erstellt": "2026-12-08 12:07:49",
-   "hash": "60bca0f484307a77"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "3715aafb230253c0"
   },
   {
    "id": "grundlagen-begriffe",
    "datei": "Grundlagen_0_Begriffe.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "e53246b6951d8ca3"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "bee631e14a3c10f2"
   },
   {
    "id": "grundlagen",
@@ -45,14 +45,14 @@
   {
    "id": "grundlagen-2",
    "datei": "Grundlagen_2_Reaktivitaet_Energie.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "691885e1f83568ef"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "09da90db7219f99e"
   },
   {
    "id": "grundlagen-kinetik",
    "datei": "Grundlagen_Kinetik.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "8e6cbc0cda90972b"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "80f98525265cf307"
   },
   {
    "id": "grundlagen-3",
@@ -69,14 +69,14 @@
   {
    "id": "grundlagen-5",
    "datei": "Grundlagen_5_Biochemie.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "f3e831fd51987352"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "af990bafb9829a57"
   },
   {
    "id": "aminosaeuren",
    "datei": "Grundlagen_Aminosaeuren.zip",
-   "erstellt": "2026-12-08 12:27:08",
-   "hash": "79b344238b9038b3"
+   "erstellt": "2026-12-08 12:42:51",
+   "hash": "6456083bcf41b82f"
   }
  ]
 }
