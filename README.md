@@ -19,6 +19,6 @@ Kleine Lern-App (PWA) zum Üben von Reaktionsmechanismen. Statisches HTML/CSS/JS
 
 ## Stand Dezember 2026
 
-Bereich Mechanismen: „Prüfungsfragen“ (Standard, nach Themen gruppiert), „Mechanismen“ (vorne nur der Name, nach Kapiteln, mit Suche),
+Bereich Mechanismen: „Prüfungsfragen“ (Standard, nach Themen gruppiert), „Grundmechanismen“ (ganz einfache Mechanismen), „Mechanismen“ (vorne nur der Name, nach Kapiteln, mit Suche),
 „Regio- und Stereochemie“, „Weitere Mechanismen“, „Biochemie-Mechanismen“. Beim ersten Start dieser Version wird die Deckauswahl im
 Bereich Mechanismen einmalig auf „nur Prüfungsfragen“ gesetzt (`einst.version = 3`); der Fortschritt bleibt.

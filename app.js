@@ -29,7 +29,7 @@
   // Neuordnung der Decks (Dez. 2026), einmalig: im Bereich Mechanismen nur die Prüfungsfragen vorauswählen
   // und eine laufende Sitzung verwerfen (Fortschritt bleibt erhalten)
   if ((zustand.einst.version || 0) < 3) {
-    var MECH_STANDARD = { "mech-pruefungsauswahl": true, "mech-wahrscheinlich": false, "regio": false,
+    var MECH_STANDARD = { "mech-pruefungsauswahl": true, "grundmechanismen": false, "mech-wahrscheinlich": false, "regio": false,
                           "mech-unwahrscheinlich": false, "biochemie-mech": false };
     Object.keys(MECH_STANDARD).forEach(function (id) { zustand.einst.decks[id] = MECH_STANDARD[id]; });
     zustand.einst.version = 3;
