@@ -25,6 +25,12 @@
    "hash": "546661af44ed18b4"
   },
   {
+   "id": "biochemie-mech",
+   "datei": "Biochemie_Mechanismen.zip",
+   "erstellt": "2026-12-08 12:04:08",
+   "hash": "0027f9e42cc85b5b"
+  },
+  {
    "id": "grundlagen",
    "datei": "Grundlagen_1_Struktur_Saeuren_Basen.zip",
    "erstellt": "2026-12-07 10:08",
@@ -47,6 +53,12 @@
    "datei": "Grundlagen_4_Reaktionstypen.zip",
    "erstellt": "2026-12-07 10:23",
    "hash": "4fc5e0e9ed3df8f2"
+  },
+  {
+   "id": "grundlagen-5",
+   "datei": "Grundlagen_5_Biochemie.zip",
+   "erstellt": "2026-12-08 12:05:35",
+   "hash": "0e98068a7612155b"
   }
  ]
 }
